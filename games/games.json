@@ -89,8 +89,8 @@
     {
       "id": "motors-dinos",
       "titulo": "Motors & Dinos",
-      "descricao": "Briga de rua no estilo fliperama: escolha Rex, Lia ou Téo e enfrente a gangue de caçadores que captura dinossauros. 2 fases com chefões.",
-      "controles": "Direcional anda · A golpe/pega · B pula (A no ar = voadora) · X especial · segure Y corre",
+      "descricao": "Briga de rua no estilo fliperama: escolha Rex, Lia ou Téo e enfrente a gangue de caçadores que captura dinossauros. Visual 16 bits — Fase 1: A Selva, com o Caçador Bronco.",
+      "controles": "Direcional anda · 2 toques pra frente corre · A golpe · B pula (A no ar = voadora) · A+B especial · encoste no inimigo para agarrar · X arremessa a arma",
       "capa": "assets/capas/motors-dinos.svg",
       "tipo": "html5",
       "caminho": "games/motors-dinos/index.html",
