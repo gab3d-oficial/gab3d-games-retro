@@ -1,13 +1,14 @@
 // =========================================================
-// cartucho.js — só joga quem tem a fita Gab 3D
+// cartucho.js — só joga quem tem a fita Gab 3D (MODO FITA)
 //
 // Cada fita tem um código único no link da tag NFC:
 //   https://gab3dgames.com.br/#/c/K7QX9M2PAB
 // O site guarda só o "hash" (impressão digital) de cada código em
-// cartuchos.json, então ninguém consegue descobrir ou inventar códigos
-// olhando o site. Ao encostar a fita, o celular fica liberado.
-// Para bloquear uma fita (ex.: link vazou), apague a linha dela
-// do cartuchos.json — ela para de funcionar em todos os celulares.
+// cartuchos.json, então ninguém descobre ou inventa códigos.
+//
+// Funciona como cartucho de verdade: só o ÚLTIMO celular em que a
+// fita foi encostada pode jogar. Se a fita for encostada em outro
+// aparelho, este fica bloqueado até a fita ser encostada aqui de novo.
 // =========================================================
 
 const ARQUIVO = 'cartuchos.json';
@@ -57,27 +58,33 @@ function aparelhoId() {
   } catch (_) { return gera(); }
 }
 
-/**
- * Avisa o servidor que a fita foi usada neste aparelho.
- * Devolve { ok: true } ou { ok: false, motivo: 'limite' | 'bloqueada' | 'invalida' }.
- * Se o servidor estiver fora do ar, o jogo continua liberado (o cliente não é punido).
- */
-export async function ativarNoServidor(cart) {
+async function chamarServidor(rota, cart) {
   const d = await carregar();
   if (!d.api) return { ok: true, semServidor: true };
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const t = ctrl ? setTimeout(() => ctrl.abort(), 5000) : 0;   // sem resposta em 5 s: libera
   try {
-    const resp = await fetch(d.api.replace(/\/$/, '') + '/ativar', {
+    const resp = await fetch(d.api.replace(/\/$/, '') + rota, {
       method: 'POST',
+      signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ codigo: cart.codigo, aparelho: aparelhoId() })
     });
     const r = await resp.json();
-    if (r && r.ok === false && ['limite', 'bloqueada', 'invalida'].includes(r.motivo)) return r;
+    if (r && r.ok === false && ['bloqueada', 'invalida', 'outro', 'inserir'].includes(r.motivo)) return r;
     return { ok: true, ...r };
   } catch (_) {
-    return { ok: true, foraDoAr: true };
+    return { ok: true, foraDoAr: true };   // servidor fora do ar: o cliente não é punido
+  } finally {
+    clearTimeout(t);
   }
 }
+
+/** Fita ENCOSTADA neste celular: ele vira o dono e os outros aparelhos são desconectados. */
+export function ativarNoServidor(cart) { return chamarServidor('/ativar', cart); }
+
+/** Este celular ainda é o dono da fita? { ok: true } ou { ok: false, motivo: 'outro' | 'inserir' | 'bloqueada' } */
+export function verificarNoServidor(cart) { return chamarServidor('/verificar', cart); }
 
 export function salvar(cart) {
   try { localStorage.setItem(CHAVE, JSON.stringify({ codigo: cart.codigo, numero: cart.numero, em: Date.now() })); } catch (_) {}
@@ -87,15 +94,26 @@ export function esquecer() {
   try { localStorage.removeItem(CHAVE); } catch (_) {}
 }
 
-/** Cartucho já conectado neste celular (revalida, para fitas bloqueadas pararem de funcionar). */
+/** Código salvo neste celular (sem consultar o servidor). */
+export function salvo() {
+  try { const s = JSON.parse(localStorage.getItem(CHAVE) || 'null'); return s && s.codigo ? s : null; }
+  catch (_) { return null; }
+}
+
+/**
+ * Cartucho conectado neste celular. Confere no servidor se este aparelho
+ * ainda é o dono da fita. Devolve { codigo, numero }, null, ou { erro, numero }.
+ */
 export async function conectado() {
-  let salvo = null;
-  try { salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (_) {}
-  if (!salvo || !salvo.codigo) return null;
-  const ok = await validar(salvo.codigo).catch(() => null);
+  const s = salvo();
+  if (!s) return null;
+  const ok = await validar(s.codigo).catch(() => null);
   if (!ok) { esquecer(); return null; }
-  const srv = await ativarNoServidor(ok);
-  if (!srv.ok) { esquecer(); return { erro: srv.motivo, numero: ok.numero }; }
+  const srv = await verificarNoServidor(ok);
+  if (!srv.ok) {
+    if (srv.motivo === 'invalida') esquecer();
+    return { erro: srv.motivo, numero: ok.numero };
+  }
   return ok;
 }
 

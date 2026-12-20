@@ -127,10 +127,12 @@ function abrirJogo(jogo) {
   window.scrollTo(0, 0);
 }
 
-function iniciarJogo() {
+async function iniciarJogo() {
   if (!atual || jogando) return;
   if (exige && !fita) return;
   liberarAudio();
+  if (!(await reconferirFita())) return;
+  if (!atual || jogando) return;
   jogando = true;
   $('#insert').hidden = true;
   // abertura Gab 3D por cima enquanto o jogo carrega por baixo
@@ -165,7 +167,9 @@ async function conectarFita(codigo) {
     fita = ok;
     pintarFita();
     liberarAudio();
-    toast(`🎮 Cartucho Gab 3D nº ${cartucho.numeroFormatado(ok.numero)} conectado! Escolha um jogo.`, 4200);
+    toast(srv.trocou
+      ? `🎮 Fita nº ${cartucho.numeroFormatado(ok.numero)} inserida neste aparelho! Os outros aparelhos foram desconectados.`
+      : `🎮 Cartucho Gab 3D nº ${cartucho.numeroFormatado(ok.numero)} conectado! Escolha um jogo.`, 4800);
   } else {
     toast('Cartucho não reconhecido. Encoste de novo a fita Gab 3D.', 4500);
   }
@@ -176,9 +180,28 @@ async function conectarFita(codigo) {
 
 function avisoFita(motivo, numero) {
   const n = cartucho.numeroFormatado(numero);
-  if (motivo === 'limite') toast(`A fita nº ${n} já está conectada em 2 aparelhos. Para jogar em mais um, adquira outra fita Gab 3D.`, 8000);
+  if (motivo === 'outro') toast(`📼 A fita nº ${n} foi inserida em outro aparelho. Encoste a fita no celular de novo para jogar aqui.`, 8000);
+  else if (motivo === 'inserir') toast(`📼 Encoste a fita nº ${n} no celular para jogar.`, 6000);
   else if (motivo === 'bloqueada') toast(`A fita nº ${n} está bloqueada. Fale com a Gab 3D.`, 7000);
   else toast('Cartucho não reconhecido. Encoste de novo a fita Gab 3D.', 4500);
+}
+
+// Confere de novo se este celular ainda é o dono da fita (ao voltar para o site
+// ou ao apertar PLAY). Se a fita foi inserida em outro aparelho, trava aqui.
+let conferindo = null;
+async function reconferirFita() {
+  if (!exige || !fita) return true;
+  if (!conferindo) conferindo = cartucho.verificarNoServidor(fita).finally(() => { setTimeout(() => { conferindo = null; }, 0); });
+  const srv = await conferindo;
+  if (srv.ok) return true;
+  const numero = fita.numero;
+  fita = null;
+  if (srv.motivo === 'invalida' || srv.motivo === 'bloqueada') cartucho.esquecer();
+  pintarFita();
+  if (jogando) fecharJogo();
+  if (atual) abrirJogo(atual);       // mostra a tela "INSIRA SEU CARTUCHO"
+  avisoFita(srv.motivo, numero);
+  return false;
 }
 
 function pintarFita() {
@@ -263,6 +286,7 @@ function ligarInterface() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { releaseAll(); player.send({ gab: 'pause' }); }
+    else reconferirFita();
   });
 
   // evita zoom com dois dedos / duplo toque no iOS durante o jogo

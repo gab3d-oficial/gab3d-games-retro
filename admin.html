@@ -66,20 +66,20 @@
   <section id="painel" hidden>
     <div class="stats card">
       <div class="stat"><b id="st-fitas">0</b><span>fitas já usadas</span></div>
-      <div class="stat"><b id="st-aparelhos">0</b><span>aparelhos conectados</span></div>
-      <div class="stat"><b id="st-cheias">0</b><span>fitas no limite</span></div>
+      <div class="stat"><b id="st-aparelhos">0</b><span>fitas ativas agora</span></div>
+      <div class="stat"><b id="st-cheias">0</b><span>trocas de aparelho</span></div>
     </div>
 
     <div class="card">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px">
-        <span class="msg">Fitas que já foram encostadas em algum celular. Limite: <b id="limite">2</b> aparelhos por fita.</span>
+        <span class="msg">Modo fita: só o último celular em que a fita foi encostada pode jogar.</span>
         <div class="row">
           <button class="ghost" id="btn-atualizar">ATUALIZAR</button>
           <button class="ghost" id="btn-sair">SAIR</button>
         </div>
       </div>
       <table>
-        <thead><tr><th>Fita</th><th>Aparelhos</th><th>Primeiro / último uso</th><th></th></tr></thead>
+        <thead><tr><th>Fita</th><th>Situação</th><th>No aparelho desde / última troca</th><th></th></tr></thead>
         <tbody id="lista"></tbody>
       </table>
       <p class="msg" id="msg-lista"></p>
@@ -114,26 +114,26 @@
       if (r._status === 401) { sair(); $('#msg-entrar').innerHTML = '<span class="erro">Senha incorreta.</span>'; return; }
       if (!r.ok) throw new Error(r.motivo || 'erro');
       $('#entrar').hidden = true; $('#painel').hidden = false;
-      $('#limite').textContent = r.limite;
-      var aparelhos = 0, cheias = 0;
+      var ativas = 0, trocas = 0;
       $('#lista').innerHTML = r.fitas.map(function (f) {
-        var qtd = f.aparelhos.length; aparelhos += qtd; if (qtd >= r.limite) cheias++;
-        var primeiro = qtd ? Math.min.apply(null, f.aparelhos.map(function (a) { return a.primeiro; })) : null;
-        var ultimo = qtd ? Math.max.apply(null, f.aparelhos.map(function (a) { return a.ultimo; })) : null;
+        if (f.ativo) ativas++;
+        trocas += f.trocas || 0;
         var pill = f.bloqueada ? '<span class="pill bloq">BLOQUEADA</span>'
-          : '<span class="pill' + (qtd >= r.limite ? ' cheia' : '') + '">' + qtd + ' / ' + r.limite + '</span>';
+          : f.ativo ? '<span class="pill">ATIVA</span>'
+          : '<span class="pill cheia">FORA DO APARELHO</span>';
+        var trocaTxt = (f.trocas || 0) + (f.trocas === 1 ? ' troca' : ' trocas');
         return '<tr>' +
           '<td class="num">Nº ' + n3(f.numero) + '</td>' +
-          '<td>' + pill + '</td>' +
-          '<td><small class="data">' + (primeiro ? data(primeiro) + '<br>' + data(ultimo) : '—') + '</small></td>' +
+          '<td>' + pill + '<br><small class="data">' + trocaTxt + '</small></td>' +
+          '<td><small class="data">' + (f.ativo ? data(f.ativo.desde) : '—') + '<br>' + (f.ultimaTroca ? data(f.ultimaTroca) : 'nenhuma troca') + '</small></td>' +
           '<td><div class="acoes">' +
-            '<button class="ghost" data-liberar="' + f.numero + '"' + (qtd ? '' : ' disabled') + '>LIBERAR</button>' +
+            '<button class="ghost" data-liberar="' + f.numero + '"' + (f.ativo ? '' : ' disabled') + '>DESCONECTAR</button>' +
             '<button class="red" data-bloquear="' + f.numero + '" data-estado="' + (f.bloqueada ? '0' : '1') + '">' + (f.bloqueada ? 'DESBLOQUEAR' : 'BLOQUEAR') + '</button>' +
           '</div></td></tr>';
       }).join('');
       $('#st-fitas').textContent = r.fitas.length;
-      $('#st-aparelhos').textContent = aparelhos;
-      $('#st-cheias').textContent = cheias;
+      $('#st-aparelhos').textContent = ativas;
+      $('#st-cheias').textContent = trocas;
       $('#msg-lista').textContent = r.fitas.length ? '' : 'Nenhuma fita foi usada ainda.';
     }).catch(function () {
       $('#msg-lista').innerHTML = '<span class="erro">Não consegui falar com o servidor. Tente de novo.</span>';
@@ -160,7 +160,7 @@
     var lib = e.target.closest('[data-liberar]'), blq = e.target.closest('[data-bloquear]');
     if (lib) {
       var n = lib.dataset.liberar;
-      if (!confirm('Liberar os aparelhos da fita nº ' + n3(n) + '? O cliente vai poder conectar a fita de novo.')) return;
+      if (!confirm('Desconectar a fita nº ' + n3(n) + ' do aparelho atual? O cliente vai precisar encostar a fita de novo para jogar.')) return;
       chama('/admin/liberar', { numero: +n }).then(carregar);
     } else if (blq) {
       var m = blq.dataset.bloquear, bloquear = blq.dataset.estado === '1';
