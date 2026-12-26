@@ -14,8 +14,11 @@
 showEngineVersion = false;
 canvasMinAspect = .4;
 canvasMaxAspect = 2.5;
-canvasMaxSize = vec2(2048);
-setCanvasPixelRatio();
+// Desempenho no celular: a tela do portátil é pequena e o visual é retrô, então
+// não precisamos desenhar em 3x (retina). Limitar a 1,5x deixa o jogo muito mais
+// leve — menos travadas e comandos mais rápidos.
+canvasMaxSize = vec2(1600);
+setCanvasPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
 // Dentro do portátil o jogo fica num iframe sem foco de teclado; o motor
 // apagaria as teclas a cada quadro. Os botões vêm do portátil, então
