@@ -101,6 +101,21 @@
       "botoes": 4
     },
     {
+      "id": "forest-quest",
+      "titulo": "Forest Quest",
+      "descricao": "Plataforma 16 bits: ajude a coelhinha Mila a atravessar a floresta, pulando nos inimigos e juntando estrelas. 3 fases.",
+      "controles": "← → anda · A pula (segure para pular mais alto) · ↓ abaixa · START pausa",
+      "capa": "assets/capas/forest-quest.png",
+      "tipo": "html5",
+      "caminho": "games/forest-quest/index.html",
+      "cor": "#7BAA2E",
+      "console": "16-BIT",
+      "autor": "Gab 3D · arte de Ansimuz (CC0)",
+      "licenca": "Original Gab 3D — arte Sunny Land Forest de Ansimuz, CC0 (domínio público)",
+      "fonte": "https://ansimuz.itch.io/sunnyland-forest",
+      "botoes": 2
+    },
+    {
       "id": "turbo-road",
       "titulo": "Turbo Road",
       "descricao": "Corrida em pseudo-3D contra o relógio: ultrapasse o máximo de carros antes do tempo acabar.",
