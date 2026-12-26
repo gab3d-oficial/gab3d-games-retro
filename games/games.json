@@ -173,7 +173,8 @@
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
       "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
-      "botoes": 2
+      "botoes": 2,
+      "ativo": false
     },
     {
       "id": "tank-arena",
