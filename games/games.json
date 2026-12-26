@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "observacao": "Catálogo de cartuchos. Cada item vira um card na biblioteca e um link #/jogo/<id> para gravar no NFC. O 'id' NUNCA deve mudar depois que a tag for gravada. 'botoes' define o controle do portátil: 2, 4 ou 6.",
+  "observacao": "Catálogo de cartuchos. Cada item vira um card na biblioteca e um link #/jogo/<id> para gravar no NFC. O 'id' NUNCA deve mudar depois que a tag for gravada. 'botoes' define o controle do portátil: 2, 4 ou 6. 'deitar': true mostra o aviso para deitar o celular (jogos de tela larga).",
   "jogos": [
     {
       "id": "cubo-aventura",
@@ -143,7 +143,8 @@
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
       "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
-      "botoes": 2
+      "botoes": 2,
+      "deitar": true
     },
     {
       "id": "micro-rally",
@@ -219,7 +220,8 @@
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
       "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
-      "botoes": 2
+      "botoes": 2,
+      "deitar": true
     },
     {
       "id": "sky-wing",
@@ -234,7 +236,8 @@
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
       "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
-      "botoes": 2
+      "botoes": 2,
+      "deitar": true
     },
     {
       "id": "gab-2048",
@@ -245,6 +248,84 @@
       "tipo": "html5",
       "caminho": "games/gab-2048/index.html",
       "cor": "#EDC22E",
+      "console": "GAB 3D",
+      "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
+      "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2
+    },
+    {
+      "id": "jet-rush",
+      "titulo": "Jet Rush",
+      "descricao": "Voe de jetpack o mais longe que conseguir, desviando de raios, mísseis e lasers.",
+      "controles": "Segure A para subir · solte para descer · SELECT pausa",
+      "capa": "assets/capas/jet-rush.png",
+      "tipo": "html5",
+      "caminho": "games/jet-rush/index.html",
+      "cor": "#FFCC33",
+      "console": "GAB 3D",
+      "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
+      "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2,
+      "deitar": true
+    },
+    {
+      "id": "lunar-buggy",
+      "titulo": "Lunar Buggy",
+      "descricao": "Jipe na Lua: pule as pedras, derrube os discos voadores e desvie das bombas.",
+      "controles": "A pula · segure B para atirar (mira automática) · SELECT pausa",
+      "capa": "assets/capas/lunar-buggy.png",
+      "tipo": "html5",
+      "caminho": "games/lunar-buggy/index.html",
+      "cor": "#FFCC66",
+      "console": "GAB 3D",
+      "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
+      "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2,
+      "deitar": true
+    },
+    {
+      "id": "sky-joust",
+      "titulo": "Sky Joust",
+      "descricao": "Duelo nos céus: bata as asas e derrube os cavaleiros inimigos acertando por cima.",
+      "controles": "A bate as asas · ← → voa para os lados · SELECT pausa",
+      "capa": "assets/capas/sky-joust.png",
+      "tipo": "html5",
+      "caminho": "games/sky-joust/index.html",
+      "cor": "#E8B923",
+      "console": "GAB 3D",
+      "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
+      "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2,
+      "deitar": true
+    },
+    {
+      "id": "bug-zapper",
+      "titulo": "Bug Zapper",
+      "descricao": "Atire na centopeia que desce entre os cogumelos antes que ela chegue até você.",
+      "controles": "Direcional move · segure A para atirar · SELECT pausa",
+      "capa": "assets/capas/bug-zapper.png",
+      "tipo": "html5",
+      "caminho": "games/bug-zapper/index.html",
+      "cor": "#77FF44",
+      "console": "GAB 3D",
+      "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
+      "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2
+    },
+    {
+      "id": "drop-four",
+      "titulo": "Drop Four",
+      "descricao": "Forme uma fila de 4 peças antes do adversário. Contra a CPU ou com um amigo.",
+      "controles": "← → escolhe a coluna · A solta a peça · B desfaz · SELECT pausa",
+      "capa": "assets/capas/drop-four.png",
+      "tipo": "html5",
+      "caminho": "games/drop-four/index.html",
+      "cor": "#FFDD00",
       "console": "GAB 3D",
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",

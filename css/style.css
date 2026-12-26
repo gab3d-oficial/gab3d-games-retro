@@ -271,6 +271,11 @@ body[data-view="game"] { overflow: hidden; overscroll-behavior: none; position: 
 .btn-play:active { transform: translateY(3px); box-shadow: 0 1px 0 #B55A05; animation: none; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 .insert-hint { font-family: var(--pixel); font-size: 7px; color: #6F7EA3; margin: 2px 0 0 !important; }
+/* aviso "deite o celular" — só em jogos marcados com "deitar": true e com o celular em pé */
+.insert .insert-rotate { display: none; max-width: none; overflow: visible; align-items: center; gap: 6px; font-family: var(--pixel); font-size: 8px; line-height: 1.6; color: #FFB347; margin: 6px 0 0 !important; animation: girar-aviso 1.6s ease-in-out infinite; }
+.insert .insert-rotate span { font-size: 14px; font-family: system-ui, sans-serif; }
+@media (orientation: portrait) { #view-game[data-deitar="1"] .insert .insert-rotate { display: flex; } }
+@keyframes girar-aviso { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 .insert.bloqueado img { filter: grayscale(1) brightness(.5); }
 .insert-lock { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 6px; }
 .insert-lock b { font-family: var(--pixel); font-size: clamp(9px, 3vw, 12px); color: var(--orange); font-weight: 400; animation: blink 1.2s steps(2) infinite; }

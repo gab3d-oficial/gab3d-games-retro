@@ -108,6 +108,7 @@ function abrirJogo(jogo) {
   jogando = false;
   mostrar('game');
   $('#view-game').dataset.botoes = String(jogo.botoes);
+  $('#view-game').dataset.deitar = jogo.deitar ? '1' : '0';
   document.title = `${jogo.titulo} · Gab 3D Games`;
   $('#game-title').textContent = jogo.titulo.toUpperCase();
   $('#insert-cover').src = jogo.capa;
@@ -144,6 +145,10 @@ async function iniciarJogo() {
   clearTimeout(iniciarJogo.t);
   iniciarJogo.t = setTimeout(() => { boot.hidden = true; }, 1950);
   player.mount($('#stage'), atual, { muted: mudo });
+  // jogos de tela larga: lembra de deitar o celular se ele estiver em pé
+  if (atual.deitar && window.matchMedia('(orientation: portrait)').matches)
+    setTimeout(() => { if (jogando && window.matchMedia('(orientation: portrait)').matches)
+      toast('📱↻ Para uma experiência melhor do jogo, deite o celular', 4500); }, 2100);
 }
 
 function fecharJogo() {
