@@ -14,7 +14,7 @@ if (window.parent !== window) document.hasFocus = function () { return true; };
     a: 'Space', b: 'KeyX', x: 'KeyZ', y: 'KeyC', start: 'Enter', select: 'Escape'
   };
   var mapa = Object.assign({}, PADRAO, window.GAB_MAPA || {});
-  var CODIGOS = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, Space: 32, Enter: 13, Escape: 27, Backspace: 8,
+  var CODIGOS = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, Space: 32, Enter: 13, Escape: 27, Backspace: 8, PageUp: 33, PageDown: 34,
     ShiftLeft: 16, ControlLeft: 17 };
   var segurando = {}, conta = {};
   function nomeTecla(code) {
