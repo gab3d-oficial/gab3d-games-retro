@@ -1,0 +1,12 @@
+Geometrix — quebra-cabeça para Game Boy e Game Boy Color
+© 2015, 2018 Antonio Niño Díaz (AntonioND / SkyLyrac)
+Player de música: GBT Player (Antonio Niño Díaz).
+
+Licença: GNU GPL v3 ou posterior (texto completo em geometrix.GPL-3.0.txt).
+
+Código-fonte completo e correspondente a esta ROM:
+  https://codeberg.org/SkyLyrac/geometrix
+  https://github.com/AntonioND/geometrix
+
+Esta ROM (geometrix.gbc) é a ROM oficial publicada no repositório do autor,
+sem nenhuma alteração.

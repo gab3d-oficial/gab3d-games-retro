@@ -1,0 +1,44 @@
+Tobu Tobu Girl — jogo de plataforma para Game Boy
+© 2017 Tangram Games (Simon Larsen e equipe; som de potato-tan)
+
+Licenças (conforme o repositório oficial):
+- Código-fonte: licença MIT (texto abaixo).
+- Gráficos, textos, sons e músicas: Creative Commons Atribuição 4.0
+  Internacional (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+
+Código-fonte oficial: https://github.com/SimonLarsen/tobutobugirl
+Site do jogo: http://tangramgames.dk/tobutobugirl
+
+Esta ROM (tobu-tobu-girl.gb) foi compilada pela Gab 3D a partir do código
+oficial com GBDK-2020 4.1.1 / SDCC 4.2. Para funcionar com esse compilador
+mais novo foram feitas 3 pequenas correções técnicas, sem mudar o jogo:
+  1. gamestate.h: entity_sprites declarado como "const" (igual ao .c);
+  2. jukebox.c: ponteiro do nome da música passado sem o "&" extra;
+  3. logos.c: removido um disable_interrupts() antes de uma espera de
+     quadro (no compilador novo a espera travava a tela de logotipo).
+O driver de música é o mmlgb (MIT, Simon Larsen), versão do repositório
+tobutobugirl-dx, e as músicas foram convertidas com o MMLGB.jar do mesmo
+repositório.
+
+----------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2017 Tangram Games
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

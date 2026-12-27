@@ -632,6 +632,54 @@
       "fonte": "https://github.com/IvanFon/js13k2018",
       "botoes": 2,
       "deitar": true
+    },
+    {
+      "id": "tobu-tobu-girl",
+      "titulo": "Tobu Tobu Girl",
+      "descricao": "Plataforma vertical cheio de estilo: pule na cabeça dos inimigos para subir cada vez mais alto e chegar ao topo antes do tempo acabar. Com chefes, segredos e trilha sonora própria.",
+      "controles": "← → move · A dá um impulso (com o direcional escolhe a direção) · B usa o item · START pausa",
+      "capa": "assets/capas/tobu-tobu-girl.png",
+      "tipo": "rom",
+      "core": "gb",
+      "caminho": "roms/tobu-tobu-girl.gb",
+      "cor": "#6B7A8F",
+      "console": "GAME BOY",
+      "autor": "Tangram Games (homebrew)",
+      "licenca": "MIT (código) e CC BY 4.0 (arte e músicas) — uso comercial permitido (roms/tobu-tobu-girl.LICENCA.txt)",
+      "fonte": "https://github.com/SimonLarsen/tobutobugirl",
+      "botoes": 2
+    },
+    {
+      "id": "geometrix",
+      "titulo": "Geometrix",
+      "descricao": "Quebra-cabeça colorido: troque as formas de lugar para formar linhas de 3 iguais e fazer combos. Modos limpar a tela, limite de trocas e contra o tempo.",
+      "controles": "Direcional move o cursor · A troca as formas · B gira o cursor · START pausa",
+      "capa": "assets/capas/geometrix.png",
+      "tipo": "rom",
+      "core": "gb",
+      "caminho": "roms/geometrix.gbc",
+      "cor": "#1A1A2E",
+      "console": "GAME BOY COLOR",
+      "autor": "Antonio Niño Díaz (homebrew)",
+      "licenca": "GPL v3 — uso comercial permitido (roms/geometrix.LICENCA.txt)",
+      "fonte": "https://github.com/AntonioND/geometrix",
+      "botoes": 2
+    },
+    {
+      "id": "flooder",
+      "titulo": "Flooder",
+      "descricao": "Pinte o tabuleiro inteiro de uma cor só: a cada jogada a mancha do canto cresce. Pense bem, porque as jogadas são contadas!",
+      "controles": "↑ ↓ escolhe a cor · A pinta · START começa",
+      "capa": "assets/capas/flooder.png",
+      "tipo": "rom",
+      "core": "gb",
+      "caminho": "roms/flooder.gb",
+      "cor": "#E86A1C",
+      "console": "GAME BOY COLOR",
+      "autor": "Obalfour (homebrew)",
+      "licenca": "MIT — uso comercial permitido (roms/flooder.LICENCA.txt)",
+      "fonte": "https://github.com/Obalfour/Flooder",
+      "botoes": 2
     }
   ]
 }
