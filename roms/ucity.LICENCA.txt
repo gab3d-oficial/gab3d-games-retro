@@ -1,0 +1,16 @@
+µCity (uCity) 1.3 — jogo de construir cidades para Game Boy Color
+© Antonio Niño Díaz (AntonioND / SkyLyrac)
+
+Licenças (conforme o readme oficial do projeto):
+- Código-fonte: GNU GPL v3 ou posterior (arquivos com o cabeçalho GPL);
+  alguns arquivos têm outras licenças livres (ex.: GBT Player, BSD de 2 cláusulas).
+- Gráficos e músicas: Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0).
+
+Código-fonte completo e correspondente a esta ROM:
+  https://github.com/AntonioND/ucity
+  https://codeberg.org/SkyLyrac/ucity
+
+Esta ROM (ucity.gbc) foi compilada pela Gab 3D a partir do código oficial,
+sem nenhuma alteração, usando RGBDS 1.0.5.
+Texto da GPL v3: https://www.gnu.org/licenses/gpl-3.0.txt
+Texto da CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/

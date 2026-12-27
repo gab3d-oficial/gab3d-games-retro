@@ -394,6 +394,53 @@
       "licenca": "Ex.: CC-BY 4.0 / MIT / permissão por escrito (guarde o print)",
       "fonte": "https://link-da-pagina-oficial-do-jogo",
       "botoes": 4
+    },
+    {
+      "id": "space-huggers",
+      "titulo": "Space Huggers",
+      "descricao": "Tiro e plataforma: soldado rebelde contra as bases do império em planetas gerados na hora. Quase tudo explode e pega fogo — cada fase é diferente!",
+      "controles": "← → anda · A pula (segure perto da parede para escalar) · B atira · X rola (apaga fogo) · Y granada · START pausa",
+      "capa": "assets/capas/space-huggers.png",
+      "tipo": "html5",
+      "caminho": "games/space-huggers/index.html",
+      "cor": "#B56CFF",
+      "console": "GAB 3D",
+      "autor": "Frank Force · adaptação Gab 3D",
+      "licenca": "GPL v3.0 — código aberto, uso comercial permitido; código modificado publicado na pasta do jogo (ver creditos.html)",
+      "fonte": "https://github.com/KilledByAPixel/SpaceHuggers",
+      "botoes": 4,
+      "deitar": true
+    },
+    {
+      "id": "hextris",
+      "titulo": "Hextris",
+      "descricao": "Quebra-cabeça viciante: gire o hexágono e junte 3 ou mais blocos da mesma cor antes que eles transbordem.",
+      "controles": "← → gira o hexágono · ↓ ou B acelera o bloco · A ou START começa · START pausa",
+      "capa": "assets/capas/hextris.png",
+      "tipo": "html5",
+      "caminho": "games/hextris/index.html",
+      "cor": "#3498DB",
+      "console": "GAB 3D",
+      "autor": "Logan Engstrom, Garrett Finucane, Noah Moroze e Michael Yang · adaptação Gab 3D",
+      "licenca": "GPL v3.0 — código aberto, uso comercial permitido; código modificado publicado na pasta do jogo (ver creditos.html)",
+      "fonte": "https://github.com/Hextris/hextris",
+      "botoes": 2
+    },
+    {
+      "id": "ucity",
+      "titulo": "uCity",
+      "descricao": "Construa sua cidade no Game Boy Color: casas, comércio, indústria, energia, transporte e desastres. Mapas aleatórios e cenários prontos (jogo em inglês).",
+      "controles": "Direcional move o cursor · SELECT abre o menu de construção · A constrói / mostra o que tem embaixo · segure B para passear pelo mapa · START menu (salvar, orçamento)",
+      "capa": "assets/capas/ucity.png",
+      "tipo": "rom",
+      "core": "gb",
+      "caminho": "roms/ucity.gbc",
+      "cor": "#2E7D32",
+      "console": "GAME BOY COLOR",
+      "autor": "Antonio Niño Díaz (homebrew)",
+      "licenca": "GPL v3 (código) e CC BY-SA 4.0 (gráficos e músicas) — uso comercial permitido (roms/ucity.LICENCA.txt)",
+      "fonte": "https://github.com/AntonioND/ucity",
+      "botoes": 2
     }
   ]
 }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang='pt-BR'>
+	<head>
+		<meta charset="utf-8">
+		<title>Hextris · Gab 3D</title>
+		<!--
+		  Hextris — © Logan Engstrom, Garrett Finucane, Noah Moroze e Michael Yang.
+		  Licença GNU GPL v3.0 (texto completo em LICENSE.md).
+		  Código-fonte original: https://github.com/Hextris/hextris
+		  Modificado pela Gab 3D (2026): textos em português, remoção de propaganda,
+		  estatísticas e botões de redes sociais, controles do portátil (gab-hextris.js).
+		  O código modificado está nesta mesma pasta, sob a mesma licença GPL v3.0.
+		-->
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, minimal-ui"/>
+		<link rel="icon" type="image/png" href="favicon.ico">
+		<link rel="stylesheet" href="style/fa/css/font-awesome.min.css">
+		<link rel="stylesheet" type="text/css" href="style/style.css">
+		<style>#socialShare,#buttonCont,#openSideBar{display:none!important}
+		#container{top:50%!important;margin-top:0!important;font-size:14px}
+		#gameOverBox{font-size:28px!important;line-height:1.1}
+		#cScore{font-size:40px!important;line-height:1.1}
+		#highScoresTitle{font-size:18px!important}
+		#gabDeNovo{margin-top:8px;font-size:13px;color:#7f8c8d}
+		body.fim #highScoreInGameText{display:none}</style>
+		<script type='text/javascript' src="vendor/hammer.min.js"></script>
+		<script type='text/javascript' src="vendor/js.cookie.js"></script>
+		<script type='text/javascript' src="vendor/jsonfn.min.js"></script>
+		<script type='text/javascript' src="vendor/keypress.min.js"></script>
+		<script type='text/javascript' src="vendor/jquery.js"></script>
+		<script type='text/javascript' src="js/save-state.js"></script>
+		<script type='text/javascript' src="js/view.js"></script>
+		<script type='text/javascript' src="js/wavegen.js"></script>
+		<script type='text/javascript' src="js/math.js"></script>
+		<script type='text/javascript' src="js/Block.js"></script>
+		<script type='text/javascript' src="js/Hex.js"></script>
+		<script type='text/javascript' src="js/Text.js"></script>
+		<script type='text/javascript' src="js/comboTimer.js"></script>
+		<script type='text/javascript' src="js/checking.js"></script>
+		<script type='text/javascript' src='js/update.js'></script>
+		<script type='text/javascript' src='js/render.js'></script>
+		<script type='text/javascript' src="js/input.js"></script>
+		<script type='text/javascript' src="js/main.js"></script>
+		<script type='text/javascript' src="js/initialization.js"></script>
+		<script type='text/javascript' src="gab-hextris.js"></script>
+		<script src="vendor/sweet-alert.min.js"></script>
+	</head>
+	<body>
+		<canvas id="canvas"></canvas>
+		<div id="overlay" class="faded overlay"></div>
+		<div id='startBtn' ></div>
+		<div id="helpScreen" class='unselectable'>
+			<div id='inst_main_body'></div>
+		</div>
+		<img id="openSideBar" class='helpText' src="./images/btn_help.svg"/>
+		<div class="faded overlay"></div>
+		<img id="pauseBtn" src="./images/btn_pause.svg"/>
+		<img id='restartBtn' src="./images/btn_restart.svg"/>
+		<div id='HIGHSCORE'>RECORDE</div>
+		<div id='highScoreInGameText'>
+			<div id='highScoreInGameTextHeader'>RECORDE</div><div id='currentHighScore'>0</div>
+		</div>
+		<div id="gameoverscreen">
+			<div id='container'>
+				<div id='gameOverBox' class='GOTitle'>FIM DE JOGO</div>
+				<div id='cScore'>0</div>
+				<div id='highScoresTitle' class='GOTitle'>RECORDES</div>
+				<div class='score'><span class='scoreNum'>1.</span> <div id="1place" style="display:inline;">0</div></div>
+				<div class='score'><span class='scoreNum'>2.</span> <div id="2place" style="display:inline;">0</div></div>
+				<div class='score'><span class='scoreNum'>3.</span> <div id="3place" style="display:inline;">0</div></div>
+				<div id='gabDeNovo'>Aperte START para jogar de novo</div>
+			</div>
+			<div id='bottomContainer'>
+				<img id='restart' src='./images/btn_restart.svg' height='57px'>
+				<div id='socialShare'></div>
+				<div id='buttonCont'></div>
+			</div>
+		</div>
+	</body>
+</html>
