@@ -1,0 +1,10 @@
+Thwaite (NES) — © Damian Yerrick (PinoBatch)
+
+Licença: GNU General Public License versão 3 ou posterior
+(texto completo em roms/thwaite.GPL-3.0.txt). Inclui programa, gráficos e música.
+
+Código-fonte completo e correspondente a esta ROM:
+  https://github.com/pinobatch/thwaite-nes
+
+Esta ROM foi compilada pela Gab 3D a partir do código oficial, sem nenhuma
+alteração, usando cc65 2.19.
