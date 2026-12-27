@@ -116,6 +116,21 @@
       "botoes": 2
     },
     {
+      "id": "nebula-strike",
+      "titulo": "Nebula Strike",
+      "descricao": "Nave 16 bits de tiro vertical: atravesse a nebulosa, o cinturão de asteroides e a estação orbital. 3 fases com chefões!",
+      "controles": "Direcional move · A atira (segure) · B bomba · START pausa",
+      "capa": "assets/capas/nebula-strike.png",
+      "tipo": "html5",
+      "caminho": "games/nebula-strike/index.html",
+      "cor": "#5FD7FF",
+      "console": "16-BIT",
+      "autor": "Gab 3D · arte de Ansimuz (CC0)",
+      "licenca": "Original Gab 3D — arte Legacy Collection/Warped de Ansimuz, CC0 (domínio público)",
+      "fonte": "https://ansimuz.itch.io",
+      "botoes": 2
+    },
+    {
       "id": "turbo-road",
       "titulo": "Turbo Road",
       "descricao": "Corrida em pseudo-3D contra o relógio: ultrapasse o máximo de carros antes do tempo acabar.",
