@@ -696,6 +696,22 @@
       "fonte": "",
       "botoes": 2,
       "deitar": true
+    },
+    {
+      "id": "gab-run",
+      "titulo": "Gab Run",
+      "descricao": "Corrida infinita exclusiva da Gab 3D: escolha seu astronauta, pule buracos, espinhos e bichos, junte moedas e bata o seu recorde passando pelo campo, deserto e neve.",
+      "controles": "A ou B pula · no ar, aperte de novo para o pulo duplo · ← → escolhe o personagem · START pausa",
+      "capa": "assets/capas/gab-run.png",
+      "tipo": "html5",
+      "caminho": "games/gab-run/index.html",
+      "cor": "#3FA34D",
+      "console": "GAB 3D",
+      "autor": "Gab 3D · arte Kenney.nl",
+      "licenca": "Jogo original Gab 3D; arte Kenney.nl (CC0) (ver creditos.html)",
+      "fonte": "",
+      "botoes": 2,
+      "deitar": true
     }
   ]
 }
