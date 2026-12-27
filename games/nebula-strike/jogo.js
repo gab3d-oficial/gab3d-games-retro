@@ -17,7 +17,8 @@
   var NOMES = ['ship-01-red', 'thrust-ship-01', 'enemy-01', 'enemy-02', 'enemy-03', 'alien-flyer', 'enemy-explosion',
     'boss', 'cannon-left', 'cannon-right', 'rays', 'bossbolt', 'tracer', 'bolt', 'crossed', 'gem-yellow', 'gem-green',
     'gem-pink', 'explosion-a', 'explosion-b', 'large-01', 'large-02', 'small-1', 'small-4', 'small-5', 'stage-back',
-    'stage-props', 'asteroid-field', 'station-tunnel', 'planet-large'];
+    'stage-props', 'asteroid-field', 'station-tunnel', 'planet-large', 'red-back', 'red-stars', 'red-big-planet',
+    'red-ring-planet', 'blue-back', 'blue-with-stars', 'flying-eye', 'fire-skull', 'fire-skull-boss'];
   var IMG = {}, faltam = NOMES.length;
   NOMES.forEach(function (n) {
     var im = new Image();
@@ -32,6 +33,7 @@
     vespa: ['alien-flyer', 83, 64, 8, 12], expl: ['enemy-explosion', 80, 80, 7, 14], explP: ['explosion-a', 32, 32, 8, 16],
     explM: ['explosion-b', 64, 64, 8, 16], forte: ['boss', 192, 144, 5, 0], raio: ['rays', 64, 224, 11, 14],
     bala: ['bossbolt', 8, 8, 2, 12], tiro: ['tracer', 10, 4, 2, 14], bolt: ['bolt', 48, 32, 4, 14],
+    olho: ['flying-eye', 48, 48, 8, 12], caveira: ['fire-skull', 54, 70, 4, 8], caveirao: ['fire-skull-boss', 96, 112, 8, 10],
     gemaA: ['gem-yellow', 12, 12, 7, 10], gemaV: ['gem-green', 12, 12, 7, 10], gemaR: ['gem-pink', 12, 12, 7, 10]
   };
   function quadro(nome, t, loop) {
@@ -59,7 +61,7 @@
   var vidas = 3, pontos = 0, flash = 0, tremor = 0;
   var recorde = 0, progresso = 0;
   try { recorde = +localStorage.getItem('gab3d-nebula-recorde') || 0; progresso = +localStorage.getItem('gab3d-nebula-fase') || 0; } catch (e) {}
-  progresso = Math.max(0, Math.min(2, progresso));
+  progresso = Math.max(0, Math.min(5, progresso));
 
   function novaNave() {
     p = { x: W / 2, y: H - 30, inv: 2.5, poder: p ? Math.max(1, p.poder - 1) : 1, bombas: p ? Math.max(2, p.bombas) : 2,
@@ -91,6 +93,9 @@
       }
     };
   }
+  function caveiras(n) {
+    return function () { for (var i = 0; i < n; i++) cria('caveira', 30 + Math.random() * (W - 60), -30 - i * 30, { mov: 'persegue', vy: 40 }); };
+  }
   var FASES = [
     { nome: 'FASE 1 - NEBULOSA', fundo: 'nebulosa', chefe: 'vespa', ondas: [
       [1, linha('drone', 5, -20, 34, { amp: 12 })], [4, cobra('inseto', 6, -1)], [7, cobra('inseto', 6, 1, { item: true })],
@@ -103,12 +108,29 @@
       [11, rochas(6, true)], [13, para('tanque', [64, 192])], [16, rochas(5, true)], [18, cobra('inseto', 7, -1)],
       [21, linha('drone', 6, -20, 46, { amp: 20, item: true })], [23, rochas(7, true)], [26, para('drone', [40, 100, 156, 216])],
       [29, rochas(6, true)], [31, cobra('inseto', 8, 1)], [33, para('tanque', [96, 160], { item: true })], [36, rochas(8, true)]] },
-    { nome: 'FASE 3 - ESTACAO ORBITAL', fundo: 'estacao', chefe: 'forte', ondas: [
+    { nome: 'FASE 3 - ESTACAO ORBITAL', fundo: 'estacao', chefe: 'olhao', ondas: [
       [1, linha('drone', 6, -20, 44, { amp: 16 })], [4, para('tanque', [70, 186])], [7, cobra('inseto', 8, -1, { item: true })],
       [9, cobra('inseto', 8, 1)], [12, para('drone', [40, 90, 166, 216])], [14, linha('tanque', 3, -20, 30, {})],
       [18, cobra('inseto', 8, -1)], [20, linha('drone', 6, -20, 50, { amp: 22, escada: true, item: true })], [23, para('tanque', [64, 128, 192])],
       [27, cobra('inseto', 10, 1)], [29, cobra('inseto', 10, -1)], [32, linha('drone', 7, -20, 50, { amp: 20 })],
-      [35, para('tanque', [96, 160], { item: true })], [38, linha('drone', 7, -20, 54, { amp: 26, escada: true })]] }
+      [35, para('tanque', [96, 160], { item: true })], [38, linha('drone', 7, -20, 54, { amp: 26, escada: true })]] },
+    { nome: 'FASE 4 - NEBULOSA VERMELHA', fundo: 'vermelha', chefe: 'caveirao', ondas: [
+      [1, linha('olho', 6, -20, 40, { amp: 18 })], [4, cobra('inseto', 8, 1)], [6, para('olho', [50, 110, 146, 206])],
+      [9, linha('drone', 6, -20, 46, { amp: 20, item: true })], [12, caveiras(3)], [15, cobra('olho', 7, -1)],
+      [18, para('tanque', [64, 128, 192])], [21, caveiras(4)], [24, linha('olho', 7, -20, 50, { amp: 24, escada: true, item: true })],
+      [27, cobra('inseto', 10, 1)], [29, cobra('inseto', 10, -1)], [32, caveiras(5)], [35, para('tanque', [96, 160], { item: true })],
+      [38, linha('olho', 7, -20, 54, { amp: 26 })]] },
+    { nome: 'FASE 5 - VORTICE AZUL', fundo: 'vortice', chefe: 'vespa', forca: 1.35, ondas: [
+      [1, rochas(5, true)], [3, cobra('olho', 8, 1)], [6, caveiras(4)], [8, para('tanque', [50, 128, 206], { item: true })],
+      [11, rochas(6, true)], [13, linha('drone', 7, -20, 52, { amp: 24, escada: true })], [16, cobra('inseto', 10, -1)],
+      [18, cobra('olho', 8, 1, { item: true })], [21, caveiras(5)], [24, rochas(7, true)], [26, para('olho', [40, 90, 166, 216])],
+      [29, linha('tanque', 3, -20, 34, {})], [32, cobra('inseto', 10, 1)], [34, caveiras(6)], [37, para('tanque', [80, 176], { item: true })]] },
+    { nome: 'FASE 6 - NUCLEO DA ESTACAO', fundo: 'nucleo', chefe: 'forte', forca: 1.15, ondas: [
+      [1, linha('drone', 7, -20, 50, { amp: 20 })], [3, cobra('olho', 8, -1)], [5, cobra('olho', 8, 1)], [8, para('tanque', [50, 128, 206])],
+      [11, caveiras(5)], [13, linha('olho', 7, -20, 54, { amp: 26, escada: true, item: true })], [16, cobra('inseto', 12, -1)],
+      [18, cobra('inseto', 12, 1)], [21, para('tanque', [40, 100, 156, 216], { item: true })], [24, caveiras(6)],
+      [27, linha('drone', 8, -20, 56, { amp: 28, escada: true })], [30, para('olho', [40, 80, 128, 176, 216])], [33, caveiras(6)],
+      [36, para('tanque', [96, 160], { item: true })], [39, linha('olho', 8, -20, 58, { amp: 28 })]] }
   ];
 
   var TIPOS = {
@@ -116,7 +138,9 @@
     inseto: { hp: 2, pts: 150, r: 11, tiro: null },
     tanque: { hp: 14, pts: 400, r: 16, tiro: 'leque', cad: 1.8 },
     rochaP: { hp: 4, pts: 50, r: 12, tiro: null },
-    rochaG: { hp: 12, pts: 200, r: 22, tiro: null }
+    rochaG: { hp: 12, pts: 200, r: 22, tiro: null },
+    olho: { hp: 4, pts: 200, r: 12, tiro: 'mira', cad: 2.2 },
+    caveira: { hp: 6, pts: 250, r: 14, tiro: null }
   };
   function cria(tipo, x, y, opc) {
     var T = TIPOS[tipo];
@@ -185,6 +209,7 @@
     somTiro();
   }
   function balaInimiga(x, y, ang, vel) {
+    vel *= 1 + (((fase && fase.forca) || 1) - 1) * 0.4; // fases finais: tiros um pouco mais rápidos
     balas.push({ x: x, y: y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, t: 0 });
   }
   function mira(x, y) { return Math.atan2(p.y - y, p.x - x); }
@@ -218,11 +243,16 @@
   // ---------------- chefes ----------------
   function criaChefe(tipo) {
     if (tipo === 'vespa') chefe = { tipo: tipo, x: W / 2, y: -60, hp: 160, max: 160, t: 0, modo: 0, tm: 0, vivo: true, r: 40, dano: 0 };
+    else if (tipo === 'olhao') chefe = { tipo: tipo, x: W / 2, y: -60, hp: 200, max: 200, t: 0, modo: 0, tm: 0, vivo: true, r: 40, dano: 0 };
+    else if (tipo === 'caveirao') chefe = { tipo: tipo, x: W / 2, y: -70, hp: 240, max: 240, t: 0, modo: 0, tm: 0, vivo: true, r: 40, dano: 0 };
     else if (tipo === 'rocha') chefe = { tipo: tipo, x: W / 2, y: -70, hp: 200, max: 200, t: 0, modo: 0, tm: 0, vivo: true, r: 48, dano: 0, vx: 50, rot: 0 };
     else {
       chefe = { tipo: tipo, x: W / 2, y: -80, hp: 220, max: 220, t: 0, modo: 0, tm: 0, vivo: true, r: 34, dano: 0,
         canhoes: [{ dx: -62, dy: 26, hp: 60, vivo: true, tiro: 1 }, { dx: 62, dy: 26, hp: 60, vivo: true, tiro: 1.6 }], raios: [] };
     }
+    var f = fase.forca || 1;
+    chefe.hp = chefe.max = Math.round(chefe.max * f);
+    if (chefe.canhoes) chefe.canhoes.forEach(function (k) { k.hp = Math.round(k.hp * f); });
   }
   function danoChefe(d, x, y) {
     var c = chefe;
@@ -265,6 +295,29 @@
         if (c.modo === 0) { var a = mira(c.x, c.y + 20); for (var i = -2; i <= 2; i++) balaInimiga(c.x, c.y + 20, a + i * 0.22, 78); c.cad = 0.9 - furia * 0.3; SOM.beep(300, 0.05, 'square', 0.03); }
         else if (c.modo === 1) { for (var j = 0; j < 14; j++) balaInimiga(c.x, c.y, c.t + j * Math.PI * 2 / 14, 60); c.cad = 1.1 - furia * 0.4; SOM.beep(220, 0.08, 'square', 0.03); }
         else { cria('inseto', c.x - 30, c.y, { mov: 'cobra', vy: 50, fase: 0, lado: -1 }); cria('inseto', c.x + 30, c.y, { mov: 'cobra', vy: 50, fase: 1, lado: 1 }); c.cad = 1.4; }
+      }
+    } else if (c.tipo === 'olhao') {
+      if (c.modo !== 3) { c.y += (60 + Math.sin(c.t * 1.8) * 16 - c.y) * Math.min(1, dt * 2); c.x = W / 2 + Math.sin(c.t * 0.9) * 80; }
+      if (c.tm > 4 - furia) { c.modo = (c.modo + 1) % 4; c.tm = 0; c.base = c.y; }
+      c.cad = (c.cad || 0) - dt;
+      if (c.modo === 3) {
+        // investida: desce na direção da nave e volta
+        c.y = c.base + Math.sin(Math.min(1, c.tm / 1.6) * Math.PI) * 110;
+        if (c.tm > 1.6) { c.modo = 0; c.tm = 0; }
+      } else if (c.cad <= 0) {
+        if (c.modo === 0) { var o1 = mira(c.x, c.y); for (var u = -1; u <= 1; u++) balaInimiga(c.x, c.y + 14, o1 + u * 0.2, 80); c.cad = 0.7 - furia * 0.2; SOM.beep(320, 0.05, 'square', 0.03); }
+        else if (c.modo === 1) { for (var v2 = 0; v2 < 12; v2++) balaInimiga(c.x, c.y, c.t * 0.8 + v2 * Math.PI / 6, 58); c.cad = 0.9; }
+        else { cria('olho', c.x - 30, c.y, { mov: 'desce', vy: 50, amp: 30 }); cria('olho', c.x + 30, c.y, { mov: 'desce', vy: 50, amp: 30 }); c.cad = 1.6; }
+      }
+    } else if (c.tipo === 'caveirao') {
+      c.y += (58 - c.y) * Math.min(1, dt * 1.5);
+      c.x = W / 2 + Math.sin(c.t * 0.6) * 75;
+      if (c.tm > 4.2 - furia) { c.modo = (c.modo + 1) % 3; c.tm = 0; }
+      c.cad = (c.cad || 0) - dt;
+      if (c.cad <= 0) {
+        if (c.modo === 0) { balaInimiga(12 + Math.random() * (W - 24), -4, Math.PI / 2, 70 + Math.random() * 20); c.cad = 0.16 - furia * 0.05; }
+        else if (c.modo === 1) { for (var w2 = 0; w2 < 16; w2++) balaInimiga(c.x, c.y + 20, w2 * Math.PI / 8 + c.t, 56); c.cad = 1.2 - furia * 0.3; SOM.beep(160, 0.12, 'sawtooth', 0.04); }
+        else { cria('caveira', c.x - 36, c.y + 20, { mov: 'persegue', vy: 45 }); cria('caveira', c.x + 36, c.y + 20, { mov: 'persegue', vy: 45 }); c.cad = 1.8; }
       }
     } else if (c.tipo === 'rocha') {
       c.y += (56 - c.y) * Math.min(1, dt * 1.2);
@@ -315,7 +368,7 @@
       else fimDeJogo('zerou');
       return;
     }
-    rolagem += dt * (fase.fundo === 'estacao' ? 50 : 26);
+    rolagem += dt * (fase.fundo === 'estacao' || fase.fundo === 'nucleo' ? 50 : 26);
     efeitos = efeitos.filter(function (e) { e.t += dt; return e.t < (e.dur || 0.6); });
     if (estado !== 'jogo' && estado !== 'limpou' && estado !== 'aviso') return;
 
@@ -375,6 +428,9 @@
           e.espera -= dt;
           if (e.espera <= 0) { e.mergulho = true; var a = mira(e.x, e.y); e.vx = Math.cos(a) * 110; e.vy2 = Math.max(60, Math.sin(a) * 110); }
         } else { e.x += e.vx * dt; e.y += e.vy2 * dt; }
+      } else if (e.mov === 'persegue') {
+        // caveira desce devagar puxando para o lado da nave
+        e.y += e.vy * dt; e.x += Math.max(-35, Math.min(35, (p.x - e.x) * 1.2)) * dt;
       } else if (e.mov === 'rocha') { e.x += e.vx * dt; e.y += e.vy * dt; e.rot += dt * 1.5; }
       // tiro
       var T = TIPOS[e.tipo];
@@ -441,10 +497,22 @@
       for (var x = 0; x < W; x += im.width) { ctx.drawImage(im, x, y - im.height); ctx.drawImage(im, x, y); }
       var pr = IMG['stage-props'];
       if (pr.width) { var yy = ((rolagem * 1.8) % 500) - 160; ctx.drawImage(pr, 0, 0, 256, 60, 0, Math.round(yy), 256, 60); }
+    } else if (tipo === 'vermelha') {
+      if (IMG['red-back'].width) ctx.drawImage(IMG['red-back'], 0, 0, 272, 160, -8, 0, 272, H);
+      im = IMG['red-stars'];
+      if (im.width) { y = (rolagem * 1.4) % H; ctx.drawImage(im, 0, 0, 272, 160, -8, y - H, 272, H); ctx.drawImage(im, 0, 0, 272, 160, -8, y, 272, H); }
+      var bp = IMG['red-big-planet'], rp = IMG['red-ring-planet'];
+      if (bp.width) ctx.drawImage(bp, 140, Math.round(((rolagem * 0.9) % 520) - 100));
+      if (rp.width) ctx.drawImage(rp, 30, Math.round(((rolagem * 1.3 + 260) % 600) - 130));
+    } else if (tipo === 'vortice') {
+      im = IMG['blue-with-stars']; if (!im.width) return;
+      y = (rolagem * 1.2) % H;
+      ctx.drawImage(im, 0, 0, 272, 160, -8, y - H, 272, H); ctx.drawImage(im, 0, 0, 272, 160, -8, y, 272, H);
     } else {
       im = IMG['station-tunnel']; if (!im.width) return;
       y = rolagem % im.height;
       ctx.drawImage(im, 0, y - im.height); ctx.drawImage(im, 0, y);
+      if (tipo === 'nucleo') { ctx.fillStyle = 'rgba(160,20,40,' + (0.28 + Math.sin(relogio * 3) * 0.06) + ')'; ctx.fillRect(0, 0, W, H); }
     }
   }
 
@@ -460,6 +528,8 @@
       if (e.tipo === 'drone') desenha('drone', quadro('drone', e.t), e.x, e.y);
       else if (e.tipo === 'inseto') desenha('inseto', quadro('inseto', e.t), e.x, e.y);
       else if (e.tipo === 'tanque') desenha('tanque', quadro('tanque', e.t), e.x, e.y, 1.2);
+      else if (e.tipo === 'olho') desenha('olho', quadro('olho', e.t), e.x, e.y);
+      else if (e.tipo === 'caveira') desenha('caveira', quadro('caveira', e.t), e.x, e.y, 0.6);
       else imagem(e.img, e.x, e.y, 1, e.rot);
       ctx.filter = 'none';
     });
@@ -496,6 +566,14 @@
     if (c.tipo === 'vespa') {
       if (piscar) ctx.filter = 'brightness(2.5)';
       desenha('vespa', quadro('vespa', c.t), c.x, c.y, 1.6);
+      ctx.filter = 'none';
+    } else if (c.tipo === 'olhao') {
+      if (piscar) ctx.filter = 'brightness(2.5)';
+      desenha('olho', quadro('olho', c.t), c.x, c.y, 2.4);
+      ctx.filter = 'none';
+    } else if (c.tipo === 'caveirao') {
+      if (piscar) ctx.filter = 'brightness(2)';
+      desenha('caveirao', quadro('caveirao', c.t), c.x, c.y, 1.1);
       ctx.filter = 'none';
     } else if (c.tipo === 'rocha') {
       if (piscar) ctx.filter = 'brightness(2)';

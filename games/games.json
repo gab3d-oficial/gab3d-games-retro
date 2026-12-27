@@ -118,7 +118,7 @@
     {
       "id": "nebula-strike",
       "titulo": "Nebula Strike",
-      "descricao": "Nave 16 bits de tiro vertical: atravesse a nebulosa, o cinturão de asteroides e a estação orbital. 3 fases com chefões!",
+      "descricao": "Nave 16 bits de tiro vertical: nebulosas, asteroides, estação orbital e o núcleo inimigo. 6 fases com chefões!",
       "controles": "Direcional move · A atira (segure) · B bomba · START pausa",
       "capa": "assets/capas/nebula-strike.png",
       "tipo": "html5",
