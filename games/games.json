@@ -103,8 +103,8 @@
     {
       "id": "forest-quest",
       "titulo": "Forest Quest",
-      "descricao": "Plataforma 16 bits: ajude a coelhinha Mila a atravessar a floresta, pulando nos inimigos e juntando estrelas. 3 fases.",
-      "controles": "← → anda · A pula (segure para pular mais alto) · ↓ abaixa · START pausa",
+      "descricao": "Plataforma 16 bits: ajude a coelhinha Mila a atravessar a floresta — dia, noite, chuva e entardecer — e enfrente a Rainha Abelha. 8 fases!",
+      "controles": "← → anda · A pula (segure para pular mais alto) · ↓ abaixa · START pausa · SELECT na tela inicial: novo jogo",
       "capa": "assets/capas/forest-quest.png",
       "tipo": "html5",
       "caminho": "games/forest-quest/index.html",
@@ -345,6 +345,22 @@
       "autor": "Frank Force (LittleJS Arcade) · adaptação Gab 3D",
       "licenca": "MIT — código aberto, uso comercial permitido (ver creditos.html)",
       "fonte": "https://github.com/KilledByAPixel/LittleJSArcade",
+      "botoes": 2
+    },
+    {
+      "id": "libbet",
+      "titulo": "Libbet and the Magic Floor",
+      "descricao": "Puzzle de Game Boy: role a Libbet pelo piso mágico deixando rastros e chegue à saída. Pense antes de rolar!",
+      "controles": "Direcional rola · segure A + direcional para pular",
+      "capa": "assets/capas/libbet.png",
+      "tipo": "rom",
+      "core": "gb",
+      "caminho": "roms/libbet.gb",
+      "cor": "#C27A2C",
+      "console": "GAME BOY",
+      "autor": "Damian Yerrick (homebrew)",
+      "licenca": "zlib — uso comercial permitido (roms/libbet.LICENCA.txt)",
+      "fonte": "https://github.com/pinobatch/libbet",
       "botoes": 2
     },
     {
