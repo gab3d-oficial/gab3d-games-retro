@@ -680,6 +680,22 @@
       "licenca": "MIT — uso comercial permitido (roms/flooder.LICENCA.txt)",
       "fonte": "https://github.com/Obalfour/Flooder",
       "botoes": 2
+    },
+    {
+      "id": "gab-jump",
+      "titulo": "Gab Jump",
+      "descricao": "Aventura de plataforma exclusiva da Gab 3D: 6 fases (campo, morro, deserto, neve, nuvens e fortaleza) com moedas, chaves, molas e inimigos.",
+      "controles": "← → anda · A pula (segure para pular mais alto) · B corre · ↓ desce das plataformas · START pausa",
+      "capa": "assets/capas/gab-jump.png",
+      "tipo": "html5",
+      "caminho": "games/gab-jump/index.html",
+      "cor": "#FF8A1A",
+      "console": "GAB 3D",
+      "autor": "Gab 3D · arte Kenney.nl",
+      "licenca": "Jogo original Gab 3D; arte Kenney.nl (CC0) (ver creditos.html)",
+      "fonte": "",
+      "botoes": 2,
+      "deitar": true
     }
   ]
 }

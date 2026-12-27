@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gab Jump · Gab 3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <!--
+    Gab Jump — jogo original da Gab 3D (2026). Código: © Gab 3D.
+    Arte: "Pixel Platformer" de Kenney (www.kenney.nl), licença CC0 (img/LICENCA-KENNEY.txt).
+  -->
+  <script>window.GAB_MAPA = {a:'Space', b:'KeyX', start:'Enter', select:'Escape'};</script>
+  <script src="../_shared/gab-teclas.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+    canvas {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="tela" width="320" height="180"></canvas>
+  <script src="fases.js"></script>
+  <script src="jogo.js"></script>
+</body>
+</html>
