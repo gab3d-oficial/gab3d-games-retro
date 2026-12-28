@@ -15,8 +15,27 @@ const IMG = {};
 let faltam = 3;
 for (const n of ['tiles', 'chars', 'fundo']) {
   IMG[n] = new Image();
-  IMG[n].onload = IMG[n].onerror = () => { if (--faltam === 0) iniciar(); };
+  IMG[n].onload = IMG[n].onerror = () => { if (--faltam === 0) { prepararCores(); iniciar(); } };
   IMG[n].src = 'img/' + n + '.png';
+}
+// cores extras do Mundo 2 (a mesma arte, recolorida)
+function recolorir(img, fn) {
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  try {
+    const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { if (!a[i + 3]) continue; const r = fn(a[i], a[i + 1], a[i + 2]); a[i] = r[0]; a[i + 1] = r[1]; a[i + 2] = r[2]; }
+    x.putImageData(d, 0, 0);
+  } catch (e) { return img; }
+  return c;
+}
+function prepararCores() {
+  const lum = (r, g, b) => 0.3 * r + 0.55 * g + 0.15 * b;
+  IMG.fundoNoite = recolorir(IMG.fundo, (r, g, b) => { const l = lum(r, g, b); return [l * 0.18 + 8, l * 0.24 + 14, l * 0.42 + 40]; });
+  IMG.fundoTarde = recolorir(IMG.fundo, (r, g, b) => [Math.min(255, r * 1.05 + 10), g * 0.72, b * 0.7 + 20]);
+  IMG.fundoCastelo = recolorir(IMG.fundo, (r, g, b) => { const l = lum(r, g, b); return [l * 0.42 + 30, l * 0.18 + 10, l * 0.3 + 26]; });
+  IMG.tilesCastelo = recolorir(IMG.tiles, (r, g, b) => { const l = lum(r, g, b); return [l * 0.72 + 22, l * 0.72 + 24, l * 0.8 + 34]; });
+  IMG.tilesGelo = recolorir(IMG.tiles, (r, g, b) => { const l = lum(r, g, b); return [l * 0.55 + 70, l * 0.7 + 80, Math.min(255, l * 0.6 + 120)]; });
 }
 function tile(i, x, y, virar) {          // peça 18x18 da folha de cenário (20 por linha)
   const sx = (i % 20) * 18, sy = Math.floor(i / 20) * 18;
@@ -118,16 +137,21 @@ const TEMAS = {
   grama: { solto: [0, 1, 2, 3], topo: [20, 21, 22, 23] },
   areia: { solto: [40, 41, 42, 43], topo: [60, 61, 62, 63] },
   neve:  { solto: [80, 81, 82, 83], topo: [100, 101, 102, 103] },
+  gelo:  { solto: [80, 81, 82, 83], topo: [100, 101, 102, 103], folha: 'tilesGelo' },
+  castelo: { solto: [40, 41, 42, 43], topo: [60, 61, 62, 63], folha: 'tilesCastelo' },
 };
 const MEIO = [120, 121, 122, 123], BASE = [140, 141, 142, 143];
-const FUNDOS = { verde: [6, 14, 22], deserto: [4, 12, 20], neve: [0, 8, 16], nuvem: [0, 8, 16] };
+const FUNDOS = { verde: [6, 14, 22], deserto: [4, 12, 20], neve: [0, 8, 16], nuvem: [0, 8, 16],
+  noite: [6, 14, 22, 'fundoNoite', 1], tarde: [4, 12, 20, 'fundoTarde'], estrelas: [0, 8, 16, 'fundoNoite', 1], castelo: [4, 12, 20, 'fundoCastelo', 1] };
+const MUNDO1 = 6;
+function nomeFase(n) { return n < MUNDO1 ? '1-' + (n + 1) : '2-' + (n - MUNDO1 + 1); }
 const SOLIDO = '#BC?LD', UMA_VIA = '=n';
 
 // ---------- estado do jogo ----------
 let estado = 'carregando', faseN = 0, fase = null, mapa = null, LW = 0, LH = 15;
 let cam = { x: 0, y: 0 }, quadro = 0, timer = 0, menuSel = 0;
 let vidas = 3, moedas = 0, coracoes = 3, temChave = false;
-let jog, ents, parts, popups;
+let jog, ents, parts, popups, chefe = null, tremor = 0;
 
 function carregarFase(n) {
   faseN = n; fase = FASES[n];
@@ -139,9 +163,13 @@ function carregarFase(n) {
     const c = mapa[y][x], px = x * TS, py = y * TS;
     if (c === 'P') { jog = novoJogador(px + 3, py + 2); mapa[y][x] = ' '; }
     else if ('ecbtx'.includes(c)) { ents.push(novoInimigo(c, px, py)); mapa[y][x] = ' '; }
+    else if (c === 'M' || c === 'V') { ents.push({ tipo: c, x: px, y: py + 4, x0: px, y0: py + 4, w: 54, h: 10, vivo: true, t: (x * 37) % 200, dx: 0 }); mapa[y][x] = ' '; }
+    else if (c === 'Z') { ents.push({ tipo: 'Z', x: px, y: py - 16, w: 40, h: 34, vx: -0.7, vy: 0, vivo: true, t: 0, hp: 3, invul: 0, dir: -1 }); mapa[y][x] = ' '; }
     else if ('oh*Ks'.includes(c)) { ents.push({ tipo: c, x: px, y: py, w: 18, h: 18, vivo: true, t: Math.random() * 60 }); mapa[y][x] = ' '; }
     else if (c === 'F') { ents.push({ tipo: 'F', x: px, y: py - 36, w: 18, h: 54, vivo: true }); mapa[y][x] = ' '; }
   }
+  chefe = ents.find(e => e.tipo === 'Z') || null;
+  if (chefe) for (const e of ents) if (e.tipo === 'F') e.escondido = true;
   // decoração aleatória fixa
   fase.deco = {};
   for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) if (mapa[y][x] === 'g') fase.deco[x + ',' + y] = (x * 7 + y) % 2 ? 124 : 125;
@@ -284,7 +312,7 @@ function atualizarEnts() {
   for (const e of ents) {
     if (!e.vivo) continue;
     e.t++;
-    if (Math.abs(e.x - p.x) > 360) continue;   // longe da tela: parado
+    if (Math.abs(e.x - p.x) > 360 && e.tipo !== 'M' && e.tipo !== 'V') continue;   // longe da tela: parado
     switch (e.tipo) {
       case 'e': case 'c': {
         if (e.esmagado) { if (--e.esmagado <= 0) e.vivo = false; continue; }
@@ -322,8 +350,19 @@ function atualizarEnts() {
         if (e.aperta) e.aperta--;
         continue;
       case 'F':
-        if (!p.morto && sobrepoe(p, e) && estado === 'jogo') vencerFase();
+        if (!e.escondido && !p.morto && sobrepoe(p, e) && estado === 'jogo') vencerFase();
         continue;
+      case 'M': case 'V': {
+        const ax = e.x, ay = e.y;
+        if (e.tipo === 'M') e.x = e.x0 + Math.sin(e.t / 70) * 54; else e.y = e.y0 + Math.sin(e.t / 70) * 45;
+        e.dx = e.x - ax;
+        if (!p.morto && p.vy >= 0 && p.x + p.w > e.x + 1 && p.x < e.x + e.w - 1) {
+          const pe = p.y + p.h;
+          if (pe >= ay - 1 && pe <= e.y + 7 && !(tecla.baixo)) { p.y = e.y - p.h; p.vy = 0; p.chao = true; const q = { x: p.x, y: p.y, w: p.w, h: p.h, vx: e.dx }; moverX(q); p.x = q.x; }
+        }
+        continue;
+      }
+      case 'Z': { atualizarChefe(e, p); continue; }
     }
     // contato com o jogador
     if (p.morto || e.esmagado) continue;
@@ -335,6 +374,44 @@ function atualizarEnts() {
         moedas++; ganhouMoeda(); popup('+1', e.x, e.y - 6);
       } else machucar();
     }
+  }
+}
+function atualizarChefe(e, p) {
+  if (e.invul > 0) e.invul--;
+  if (e.tonto > 0) {          // tonto depois da pisada: fica parado, sem machucar
+    e.tonto--; e.vx = 0; e.vy = Math.min(e.vy + G, QUEDA_MAX); moverY(e, false);
+    if (!p.morto && sobrepoe(p, e) && p.vy > 0 && (p.y + p.h) - e.y < 16 && e.invul <= 0) { e.tonto = 0; }
+    else { if (sobrepoe(p, e) && p.vy > 0) { p.vy = -4; p.impulso = true; } return; }
+  }
+  const perto = Math.abs(e.x - p.x) < 260;
+  if (!perto && !e.acordou) return;
+  e.acordou = true;
+  const vel = 0.55 + (3 - e.hp) * 0.25;
+  if (e.chao) e.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? -1 : 1) * vel;
+  e.dir = e.vx > 0 ? 1 : -1;
+  if (e.chao && e.t % Math.max(110, 170 - (3 - e.hp) * 30) === 0) { e.vy = -6; SOM.pulo(); }
+  e.vy = Math.min(e.vy + G, QUEDA_MAX); e.bateu = 0;
+  const noAr = !e.chao;
+  moverX(e); moverY(e, false);
+  if (noAr && e.chao) { tremor = 14; SOM.bloco(); parts.push({ tipo: 'poeira', x: e.x, y: e.y + 24, t: 14 }, { tipo: 'poeira', x: e.x + 24, y: e.y + 24, t: 14 }); }
+  if (p.morto) return;
+  if (sobrepoe(p, e)) {
+    const pisou = p.vy > 0 && (p.y + p.h) - e.y < 16;
+    if (pisou) {
+      p.vy = -7; p.impulso = true;
+      if (e.invul <= 0) {
+        e.hp--; e.invul = 30; e.tonto = 100; SOM.pisa(); tremor = 10; popup('POW!', e.x + 8, e.y - 8);
+        if (e.hp <= 0) {
+          e.vivo = false; SOM.vitoria(); moedas += 20; ganhouMoeda(); popup('+20', e.x + 8, e.y);
+          for (let k = 0; k < 6; k++) parts.push({ tipo: 'poeira', x: e.x + (k % 3) * 14, y: e.y + Math.floor(k / 3) * 14, t: 20 });
+          for (const f of ents) if (f.tipo === 'F') { f.escondido = false; parts.push({ tipo: 'poeira', x: f.x, y: f.y + 30, t: 20 }); }
+          for (const m of ents) if (m.tipo === 'e' || m.tipo === 'b') m.vivo = false;
+        } else {
+          const lado = e.x > LW * TS / 2 ? -1 : 1;    // chama um ajudante
+          ents.push(Object.assign(novoInimigo('e', e.x + lado * 60, e.y - 40), { vx: lado * 0.5 }));
+        }
+      }
+    } else if (e.invul < 60) machucar();
   }
 }
 function pegar(e) {
@@ -362,18 +439,22 @@ function atualizarCam() {
 
 // ---------- desenho ----------
 function desenharFundo() {
-  const f = FUNDOS[fase.fundo] || FUNDOS.verde;
+  const f = FUNDOS[fase.fundo] || FUNDOS.verde, FD = IMG[f[3]] || IMG.fundo;
   const sx = (f[0] % 8) * 24, sy = Math.floor(f[0] / 8) * 24;
   // céu
-  ctx.drawImage(IMG.fundo, sx, sy + 2, 24, 2, 0, 0, W, H);
+  ctx.drawImage(FD, sx, sy + 2, 24, 2, 0, 0, W, H);
+  if (f[4]) {
+    for (let i = 0; i < 46; i++) { const ex = ((i * 71 - cam.x * 0.05) % W + W) % W, ey = (i * 29) % 70; ctx.fillStyle = (i + Math.floor(quadro / 20)) % 7 ? '#dfe8ff' : '#ffffff'; ctx.fillRect(Math.round(ex), ey, 1, 1); }
+    ctx.fillStyle = fase.fundo === 'castelo' ? '#ffb0a0' : '#fff6cf'; ctx.beginPath(); ctx.arc(250, 26, 10, 0, 7); ctx.fill();
+  }
   const off = -((cam.x * 0.35) % 48);
   const linhaY = Math.round(62 - (cam.y - (LH * TS - H)) * 0.25);
   for (let x = off - 48; x < W + 48; x += 48) {
     const v = Math.floor((x - off + cam.x * 0.35) / 48) % 2 ? 1 : 0;
     const i = f[1] + v, ix = (i % 8) * 24, iy = Math.floor(i / 8) * 24;
-    ctx.drawImage(IMG.fundo, ix, iy, 24, 24, Math.round(x), linhaY, 48, 48);
+    ctx.drawImage(FD, ix, iy, 24, 24, Math.round(x), linhaY, 48, 48);
     const j = f[2], jx = (j % 8) * 24, jy = Math.floor(j / 8) * 24;
-    for (let y = linhaY + 48; y < H; y += 48) ctx.drawImage(IMG.fundo, jx, jy, 24, 24, Math.round(x), y, 48, 48);
+    for (let y = linhaY + 48; y < H; y += 48) ctx.drawImage(FD, jx, jy, 24, 24, Math.round(x), y, 48, 48);
   }
 }
 function pecaChao(tx, ty) {
@@ -408,9 +489,10 @@ function desenharMapa() {
       case 'T': i = 126; break; case 'y': i = 127; break; case 'm': i = 128; break;
       case 'S': i = 145; break; case '>': i = 88; break;
     }
-    if (i >= 0) tile(i, x, y);
+    if (i >= 0) { if (c === '#' && (TEMAS[fase.tema] || {}).folha) tileDe(IMG[TEMAS[fase.tema].folha], i, x, y); else tile(i, x, y); }
   }
 }
+function tileDe(img, i, x, y) { ctx.drawImage(img, (i % 20) * 18, Math.floor(i / 20) * 18, 18, 18, Math.round(x), Math.round(y), 18, 18); }
 function desenharEnts() {
   const p = jog;
   for (const e of ents) {
@@ -423,7 +505,27 @@ function desenharEnts() {
       case 'h': tile(44, x, y + Math.sin((quadro + e.t) / 12) * 2); break;
       case 'K': tile(27, x, y + Math.sin((quadro + e.t) / 12) * 2); break;
       case 's': tile(e.aperta ? 107 : 108, x, y); break;
+      case 'M': case 'V': {
+        const nuv = fase.fundo === 'nuvem' || fase.fundo === 'estrelas';
+        const a = nuv ? 153 : 48;
+        tile(a, x, y - 4); tile(a + 1, x + 18, y - 4); tile(a + 2, x + 36, y - 4); break;
+      }
+      case 'Z': {
+        if (e.invul > 0 && Math.floor(e.invul / 4) % 2) break;
+        if (e.tonto > 0) { ctx.fillStyle = '#ffd84a'; for (let k = 0; k < 3; k++) { const a = quadro / 8 + k * 2.1; ctx.fillRect(Math.round(x + 20 + Math.cos(a) * 16), Math.round(y - 22 + Math.sin(a) * 4), 2, 2); } }
+        const q = !e.chao ? 20 : (Math.floor(e.t / 10) % 2 ? 18 : 19), sxq = (q % 9) * 24, syq = Math.floor(q / 9) * 24;
+        ctx.save(); ctx.translate(Math.round(x - 16 + (e.dir > 0 ? 72 : 0)), Math.round(y - 38)); if (e.dir > 0) ctx.scale(-1, 1);
+        ctx.drawImage(IMG.chars, sxq, syq, 24, 24, 0, 0, 72, 72); ctx.restore();
+        // coroa
+        const cx = Math.round(x + 8), cy = Math.round(y - 10 + (q === 20 ? 8 : 0));
+        ctx.fillStyle = '#5a3a00'; ctx.fillRect(cx - 1, cy - 1, 26, 9);
+        ctx.fillStyle = '#ffd84a'; ctx.fillRect(cx, cy + 3, 24, 5);
+        for (let k = 0; k < 3; k++) ctx.fillRect(cx + k * 10, cy - 3 + (k === 1 ? -2 : 0), 4, 6 + (k === 1 ? 2 : 0));
+        ctx.fillStyle = '#ff4d6d'; ctx.fillRect(cx + 11, cy + 4, 2, 2);
+        break;
+      }
       case 'F':
+        if (e.escondido) break;
         tile(131, x, y + 18); tile(131, x, y + 36);
         tile(Math.floor(quadro / 15) % 2 ? 111 : 112, x, y);
         break;
@@ -456,11 +558,19 @@ function desenharHUD() {
   tile(151, 58, 3); texto('x' + String(moedas).padStart(2, '0'), 76, 9, '#fff');
   boneco(0, 110, -1); texto('x' + vidas, 132, 9, '#fff');
   if (temChave) tile(27, 154, 3);
-  const n = 'FASE ' + (faseN + 1);
+  const n = 'FASE ' + nomeFase(faseN);
   texto(n, W - larguraTexto(n, 1) - 6, 9, '#fff');
 }
 function desenharFase() {
-  desenharFundo(); desenharMapa(); desenharEnts(); desenharParts(); desenharHUD();
+  ctx.save();
+  if (tremor > 0) { tremor--; ctx.translate(Math.round(Math.sin(tremor * 2.3) * 2), Math.round(Math.cos(tremor * 1.7) * 2)); }
+  desenharFundo(); desenharMapa(); desenharEnts(); desenharParts();
+  ctx.restore(); desenharHUD();
+  if (chefe && chefe.acordou && chefe.vivo) {
+    ctx.fillStyle = 'rgba(20,10,30,.75)'; ctx.fillRect(W / 2 - 50, H - 18, 100, 14);
+    texto('REI BLOB', W / 2 - 44, H - 13, '#ffd84a');
+    for (let i = 0; i < 3; i++) tile(i < chefe.hp ? 44 : 46, W / 2 + 0 + i * 15, H - 20);
+  }
 }
 
 // ---------- telas ----------
@@ -485,7 +595,7 @@ function telaTitulo() {
   boneco(18 + Math.floor(quadro / 10) % 2, 210 - (quadro * 0.5 % 60), H - 54);
   tile(151, 110, 96 + Math.sin(quadro / 10) * 3); tile(151, 196, 92 + Math.sin(quadro / 10 + 1) * 3);
   // menu
-  const ops = melhorFase > 0 ? ['NOVO JOGO', 'CONTINUAR (FASE ' + (melhorFase + 1) + ')'] : ['COMEÇAR'];
+  const ops = melhorFase > 0 ? ['NOVO JOGO', 'CONTINUAR (FASE ' + nomeFase(melhorFase) + ')'] : ['COMEÇAR'];
   if (menuSel >= ops.length) menuSel = 0;
   ctx.fillStyle = 'rgba(20,28,48,.72)'; ctx.fillRect(W / 2 - 70, 94, 140, 8 + ops.length * 12);
   ops.forEach((o, i) => {
@@ -497,21 +607,24 @@ function telaTitulo() {
 }
 function telaEntrada() {
   ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, W, H);
-  centro('FASE ' + (faseN + 1), 56, '#ff8a1a', 3);
+  if (faseN >= MUNDO1) centro('MUNDO 2', 30, '#7fd4ff', 2);
+  centro('FASE ' + nomeFase(faseN), 56, '#ff8a1a', 3);
   centro(fase.nome, 84, '#fff', 2);
   boneco(0, W / 2 - 30, 112); texto('x ' + vidas, W / 2, 121, '#fff', 1);
 }
 function telaVitoria() {
   desenharFase();
-  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 60, W, 56);
-  centro('FASE COMPLETA!', 72, '#ffd84a', 2);
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 60, W, 60);
+  if (faseN === MUNDO1 - 1) { centro('MUNDO 1 COMPLETO!', 72, '#ffd84a', 2); centro('agora: MUNDO 2!', 108, '#7fd4ff', 1); }
+  else if (faseN === FASES.length - 1) centro('O REI BLOB CAIU!', 72, '#ffd84a', 2);
+  else centro('FASE COMPLETA!', 72, '#ffd84a', 2);
   centro('MOEDAS: ' + moedas, 96, '#fff', 1);
 }
 function telaFinal() {
   ctx.fillStyle = '#0f1f3a'; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 40; i++) { ctx.fillStyle = '#fff'; ctx.fillRect((i * 53 + quadro) % W, (i * 37) % H, 1, 1); }
   centro('PARABÉNS!', 30, '#ffd84a', 4);
-  centro('você completou todas as fases!', 70, '#fff', 1);
+  centro('você venceu os 2 mundos e o rei blob!', 70, '#fff', 1);
   centro('MOEDAS: ' + moedas, 88, '#fff', 1);
   boneco(Math.floor(quadro / 12) % 2, W / 2 - 12, 104 - Math.abs(Math.sin(quadro / 15)) * 12);
   centro('jogo gab 3d · arte kenney.nl', 146, '#9fb3d9', 1);
@@ -554,7 +667,7 @@ function passo() {
       telaPausa(); break;
     case 'vitoria':
       if (--timer <= 0) {
-        if (faseN + 1 < FASES.length) carregarFase(faseN + 1);
+        if (faseN + 1 < FASES.length) { const m = moedas; carregarFase(faseN + 1); moedas = m; }
         else { estado = 'final'; melhorFase = 0; salvar(); }
       }
       if (estado === 'vitoria') telaVitoria(); else if (estado === 'entrada') telaEntrada();
@@ -575,9 +688,14 @@ function laco(t) {
   if (!ultimo) ultimo = t;
   acumulado += Math.min(100, t - ultimo); ultimo = t;
   let n = 0;
-  while (acumulado >= 1000 / 60 && n < 4) { passo(); acumulado -= 1000 / 60; n++; }
+  while (acumulado >= 1000 / 60 && n < 4) { if (!window.__gabParado) passo(); acumulado -= 1000 / 60; n++; }
   requestAnimationFrame(laco);
 }
 function iniciar() { estado = 'titulo'; requestAnimationFrame(laco); }
-window.__gabJump = { get estado() { return estado; }, get jog() { return jog; }, carregarFase, get fase() { return faseN; }, get mapa() { return mapa; }, get ents() { return ents; }, get vidas() { return vidas; }, set vidas(v) { vidas = v; } };
+window.__gabJump = { get estado() { return estado; }, get jog() { return jog; }, carregarFase, get fase() { return faseN; }, get mapa() { return mapa; }, get ents() { return ents; }, get vidas() { return vidas; }, set vidas(v) { vidas = v; }, get chefe() { return chefe; },
+  // ganchos de teste (só usados pelo robô de testes)
+  teste: { passo, tecla, apertou,
+    foto: () => JSON.stringify({ jog, ents, mapa, estado, timer, coracoes, temChave, moedas, vidas }),
+    volta: (t) => { const o = JSON.parse(t); jog = o.jog; ents = o.ents; mapa = o.mapa; estado = o.estado; timer = o.timer; coracoes = o.coracoes; temChave = o.temChave; moedas = o.moedas; vidas = o.vidas; chefe = ents.find(e => e.tipo === 'Z') || null; },
+    get coracoes() { return coracoes; } } };
 })();

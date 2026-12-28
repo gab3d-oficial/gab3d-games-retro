@@ -684,7 +684,7 @@
     {
       "id": "gab-jump",
       "titulo": "Gab Jump",
-      "descricao": "Aventura de plataforma exclusiva da Gab 3D: 6 fases (campo, morro, deserto, neve, nuvens e fortaleza) com moedas, chaves, molas e inimigos.",
+      "descricao": "Aventura de plataforma exclusiva da Gab 3D: 2 mundos e 12 fases (campo, deserto, neve, nuvens, floresta à noite, lago congelado, castelo e mais), com plataformas que andam e o Rei Blob como chefe final.",
       "controles": "← → anda · A pula (segure para pular mais alto) · B corre · ↓ desce das plataformas · START pausa",
       "capa": "assets/capas/gab-jump.png",
       "tipo": "html5",
@@ -712,6 +712,21 @@
       "fonte": "",
       "botoes": 2,
       "deitar": true
+    },
+    {
+      "id": "masmorra-1bit",
+      "titulo": "Masmorra 1-Bit",
+      "descricao": "Quebra-cabeça exclusivo da Gab 3D em visual 1-bit: 12 salas onde cada passo é um turno. Pegue as joias, empurre caixas, use chaves e fuja de fantasmas, caranguejos e espinhos.",
+      "controles": "Direcional anda (cada passo é um turno) · A desfaz o último passo · B recomeça a sala · START pausa",
+      "capa": "assets/capas/masmorra-1bit.png",
+      "tipo": "html5",
+      "caminho": "games/masmorra-1bit/index.html",
+      "cor": "#EFE6C8",
+      "console": "GAB 3D",
+      "autor": "Gab 3D · arte Kenney.nl",
+      "licenca": "Jogo original Gab 3D; arte Kenney.nl (CC0) (ver creditos.html)",
+      "fonte": "",
+      "botoes": 2
     }
   ]
 }
