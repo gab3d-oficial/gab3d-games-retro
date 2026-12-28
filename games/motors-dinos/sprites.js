@@ -206,8 +206,8 @@
         if (pose === 'golpe' || pose === 'soco') {
           var pts = [];
           for (var i = 1; i < 16; i++) { var t = i / 15; pts.push([pf[0] + t * 40, pf[1] - 7 * Math.sin(t * 3.1) + t * 10]); pts.push([pf[0] + t * 40, pf[1] - 7 * Math.sin(t * 3.1) + t * 10 + 1]); }
-          f.pixels(pts, '#6B4A2A', 10.6);
-        } else { f.capsula(pf, [pf[0] + 2, pf[1] + 8], 2.5, '#6B4A2A', 10.5); f.elipse([pf[0] + 2, pf[1] + 10], 3, 2, '#6B4A2A', 10.5); }
+          f.pixels(pts, C.corArma || '#6B4A2A', 10.6);
+        } else { f.capsula(pf, [pf[0] + 2, pf[1] + 8], 2.5, C.corArma || '#6B4A2A', 10.5); f.elipse([pf[0] + 2, pf[1] + 10], 3, 2, C.corArma || '#6B4A2A', 10.5); }
       } else if (arma === 'rede' && parado) f.capsula(pf, [pf[0] + 2, pf[1] + 10], 2, '#8A8F9E', 10.5);
     }
     var cv = f.render();
@@ -266,6 +266,9 @@
     punk: { tipo: 'humano', nome: 'PUNK', sx: 1, sy: 1, pele: '#E0B08A', cabelo: '#39FF88', estilo: 'moicano', camisa: '#5A2E6B', manga: 'longa', calca: '#2B2F45', bota: '#111111', oculos: '#111111', joelheira: '#8A8F9E' },
     brutao: { tipo: 'humano', nome: 'BRUTAO', sx: 1.45, sy: 1.12, pele: '#B87A55', cabelo: '#111111', estilo: 'careca', camisa: '#4A4E5E', manga: 'regata', calca: '#3A3F55', bota: '#111111', luva: '#2A2A2A', bracadeira: '#8A8F9E', cinto: '#111111', arma: 'cassetete', joelheira: '#8A8F9E' },
     bronco: { tipo: 'humano', nome: 'CACADOR BRONCO', sx: 1.5, sy: 1.18, cab: 1.1, pele: '#C98B63', cabelo: '#5A3A1A', estilo: 'chapeu', chapeu: '#7A5A2A', barba: '#5A3A1A', camisa: '#8A6A3A', manga: 'longa', colete: '#5A4224', calca: '#3A3A3A', bota: '#2A1A10', luva: '#3A2414', arma: 'chicote' },
+    motoqueiro: { tipo: 'humano', nome: 'MOTOQUEIRO', sx: 1.05, sy: 1, pele: '#D49A70', cabelo: '#1A1A1A', estilo: 'bone', bone: '#22252E', camisa: '#2A2A34', manga: 'longa', colete: '#7A1E2E', calca: '#1E2230', bota: '#111111', luva: '#111111', oculos: '#111111', joelheira: '#5A5F6E', arma: 'cassetete' },
+    furia: { tipo: 'humano', nome: 'MOTOQUEIRA FURIA', sx: 1.25, sy: 1.12, cab: 1.05, pele: '#E8B48C', cabelo: '#D21E3C', estilo: 'rabo', prendedor: '#FFD23F', camisa: '#1A1A22', manga: 'longa', colete: '#8A1E2E', listra: '#FFD23F', calca: '#1A1A28', bota: '#2A2A2A', luva: '#111111', oculos: '#111111', sobrancelha: '#8A1020', arma: 'chicote', corArma: '#A8AEBE' },
+    barao: { tipo: 'humano', nome: 'BARAO DOS DINOS', sx: 1.55, sy: 1.2, cab: 1.1, pele: '#D7A07A', cabelo: '#D8D8E0', estilo: 'chapeu', chapeu: '#1A1A28', barba: '#D8D8E0', camisa: '#5A1E6B', manga: 'longa', colete: '#2A1A3A', calca: '#1A1A28', bota: '#111111', luva: '#E6ECF7', cinto: '#FFD23F', arma: 'chicote', corArma: '#FFD23F' },
     raptor: { tipo: 'raptor', nome: 'RAPTOR', corpo: '#4E9A3A', barriga: '#D9E39A', listra: '#2E6B24', olho: '#FFD23F' },
     alfa: { tipo: 'raptor', nome: 'RAPTOR ALFA', corpo: '#9A3A2E', barriga: '#EAC08A', listra: '#5A1E16', olho: '#39FF88', s: 1.15 }
   };

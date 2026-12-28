@@ -38,7 +38,11 @@
     punk:    { sprite: 'punk', nome: 'PUNK', hp: 36, vel: 50, dano: 7, alc: 22, pontos: 150, agarravel: true, agil: true },
     brutao:  { sprite: 'brutao', nome: 'BRUTAO', hp: 95, vel: 24, dano: 16, alc: 30, pontos: 350, pesado: true },
     raptor:  { sprite: 'raptor', nome: 'RAPTOR', hp: 50, vel: 56, dano: 12, alc: 26, pontos: 250, dino: true, agarravel: true },
-    bronco:  { sprite: 'bronco', nome: 'CACADOR BRONCO', hp: 330, vel: 30, dano: 15, alc: 58, pontos: 5000, pesado: true, chefe: true }
+    bronco:  { sprite: 'bronco', nome: 'CACADOR BRONCO', hp: 330, vel: 30, dano: 15, alc: 58, pontos: 5000, pesado: true, chefe: true, chicote: true },
+    motoqueiro: { sprite: 'motoqueiro', nome: 'MOTOQUEIRO', hp: 55, vel: 44, dano: 10, alc: 26, pontos: 200, agarravel: true },
+    alfa:    { sprite: 'alfa', nome: 'RAPTOR ALFA', hp: 140, vel: 62, dano: 16, alc: 28, pontos: 1500, dino: true },
+    furia:   { sprite: 'furia', nome: 'MOTOQUEIRA FURIA', hp: 380, vel: 42, dano: 15, alc: 58, pontos: 6000, chefe: true, chicote: true },
+    barao:   { sprite: 'barao', nome: 'BARAO DOS DINOS', hp: 460, vel: 30, dano: 18, alc: 58, pontos: 8000, pesado: true, chefe: true, chicote: true }
   };
 
   // ---------------- fase ----------------
@@ -54,6 +58,30 @@
         { x: 920,  inimigos: ['brutao', 'capanga', 'capanga', 'punk'] },
         { x: 1100, inimigos: ['raptor', 'raptor', 'punk', 'capanga'] },
         { x: 1264, inimigos: ['bronco'], chefe: true }
+      ], tema: 'selva', reforco: ['capanga', 'punk'] },
+    { nome: 'FASE 2 - A CIDADE', sub: 'A GANGUE FUGIU DE MOTO', comprimento: 1600, tema: 'cidade', reforco: ['motoqueiro', 'punk'],
+      itens: [{ x: 280, y: 196, tipo: 'caixa', dentro: 'cano' }, { x: 520, y: 166, tipo: 'barril', dentro: 'fruta' },
+              { x: 790, y: 204, tipo: 'caixa', dentro: 'faca' }, { x: 1010, y: 170, tipo: 'barril', dentro: 'carne' },
+              { x: 1230, y: 198, tipo: 'caixa', dentro: 'cano' }, { x: 1380, y: 168, tipo: 'barril', dentro: 'carne' }],
+      ondas: [
+        { x: 140,  inimigos: ['motoqueiro', 'punk'] },
+        { x: 400,  inimigos: ['motoqueiro', 'capanga', 'punk'] },
+        { x: 660,  inimigos: ['brutao', 'motoqueiro', 'punk'] },
+        { x: 900,  inimigos: ['raptor', 'motoqueiro', 'motoqueiro', 'capanga'] },
+        { x: 1140, inimigos: ['brutao', 'brutao', 'punk', 'motoqueiro'] },
+        { x: 1344, inimigos: ['furia'], chefe: true }
+      ] },
+    { nome: 'FASE 3 - A FABRICA', sub: 'LIBERTE TODOS OS DINOS', comprimento: 1700, tema: 'fabrica', reforco: ['raptor', 'motoqueiro'],
+      itens: [{ x: 300, y: 172, tipo: 'barril', dentro: 'carne' }, { x: 560, y: 202, tipo: 'caixa', dentro: 'osso' },
+              { x: 820, y: 168, tipo: 'barril', dentro: 'faca' }, { x: 1080, y: 200, tipo: 'caixa', dentro: 'fruta' },
+              { x: 1300, y: 170, tipo: 'barril', dentro: 'carne' }, { x: 1460, y: 204, tipo: 'caixa', dentro: 'cano' }],
+      ondas: [
+        { x: 140,  inimigos: ['capanga', 'motoqueiro', 'punk'] },
+        { x: 420,  inimigos: ['raptor', 'raptor', 'capanga'] },
+        { x: 700,  inimigos: ['brutao', 'motoqueiro', 'punk', 'capanga'] },
+        { x: 980,  inimigos: ['alfa', 'raptor'] },
+        { x: 1220, inimigos: ['brutao', 'motoqueiro', 'motoqueiro', 'punk', 'raptor'] },
+        { x: 1444, inimigos: ['barao'], chefe: true }
       ] }
   ];
   var ITENS = {
@@ -82,6 +110,7 @@
   function bola(x, cx, cy, r, cor) { x.fillStyle = cor; for (var yy = -r; yy <= r; yy++) { var dx = Math.round(Math.sqrt(Math.max(0, r * r - yy * yy))); x.fillRect(Math.round(cx - dx), Math.round(cy + yy), dx * 2 + 1, 1); } }
 
   function preparaCenario() {
+    preparaCidade(); preparaFabrica();
     camadas.longe = novaCamada(512, 120, function (x) {
       x.fillStyle = '#6A4E7E';
       for (var i = 0; i < 52; i++) { var w = 18 + i * 3.4; x.fillRect(Math.round(150 - w / 2), 38 + i, Math.round(w), 1); }
@@ -138,8 +167,121 @@
     });
   }
 
+  // ---------- FASE 2: cidade à noite ----------
+  var cidade = {}, fabrica = {};
+  function janelas(x, bx, by, bw, bh, semente, acesas) {
+    for (var jy = by + 4; jy < by + bh - 4; jy += 7) for (var jx = bx + 3; jx < bx + bw - 4; jx += 6) {
+      var h = hash(semente + jx * 7 + jy * 13);
+      x.fillStyle = h < acesas ? (h < acesas * .35 ? '#FFE9A8' : '#FFD23F') : '#1C2240';
+      x.fillRect(jx, jy, 3, 4);
+    }
+  }
+  function preparaCidade() {
+    cidade.longe = novaCamada(512, 120, function (x) {
+      for (var i = 0; i < 16; i++) {
+        var bw = 22 + hash(i + 5) * 22, bh = 40 + hash(i + 11) * 60, bx = i * 32 + hash(i) * 8, by = 110 - bh;
+        x.fillStyle = '#1A1F3E'; x.fillRect(Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh) + 10);
+        janelas(x, Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh), i * 31, .28);
+        if (hash(i + 40) > .7) { x.fillStyle = '#FF4D6D'; x.fillRect(Math.round(bx + bw / 2), Math.round(by) - 8, 1, 8); x.fillRect(Math.round(bx + bw / 2) - 1, Math.round(by) - 9, 3, 2); }
+      }
+    });
+    cidade.meio = novaCamada(512, 120, function (x) {
+      var cores = ['#2B2F55', '#33285A', '#283C5A'];
+      for (var i = 0; i < 8; i++) {
+        var bw = 46 + hash(i + 70) * 24, bh = 60 + hash(i + 80) * 40, bx = i * 64 + 4, by = 120 - bh;
+        x.fillStyle = cores[i % 3]; x.fillRect(Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh));
+        x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(Math.round(bx + bw - 6), Math.round(by), 6, Math.round(bh));
+        janelas(x, Math.round(bx), Math.round(by), Math.round(bw) - 6, Math.round(bh), i * 57 + 300, .42);
+        if (i % 3 === 1) {             // letreiro de neon (sem marca)
+          var nx = Math.round(bx + 8), ny = Math.round(by + 10), cor = i % 2 ? '#39FF88' : '#FF4DD8';
+          x.fillStyle = '#0A0F1C'; x.fillRect(nx - 2, ny - 2, 30, 12);
+          x.fillStyle = cor; x.fillRect(nx, ny, 26, 1); x.fillRect(nx, ny + 7, 26, 1); x.fillRect(nx, ny, 1, 8); x.fillRect(nx + 25, ny, 1, 8);
+          x.fillRect(nx + 4, ny + 3, 4, 2); x.fillRect(nx + 11, ny + 3, 4, 2); x.fillRect(nx + 18, ny + 3, 4, 2);
+        }
+      }
+    });
+    cidade.perto = novaCamada(512, 150, function (x) {
+      for (var p = 0; p < 4; p++) {          // postes de luz
+        var px = 30 + p * 128;
+        x.fillStyle = '#3A3F55'; x.fillRect(px, 46, 4, 104); x.fillRect(px, 46, 22, 3);
+        x.fillStyle = '#5A6378'; x.fillRect(px + 1, 46, 1, 104);
+        x.fillStyle = '#FFE9A8'; x.fillRect(px + 16, 49, 8, 3);
+        x.fillStyle = 'rgba(255,233,168,.12)';
+        for (var k = 0; k < 40; k++) x.fillRect(px + 20 - k * .45, 52 + k * 2.4, k * .9 + 2, 2);
+      }
+      for (var c = 0; c < 6; c++) {           // grades e lixeiras
+        var cx = 70 + c * 86;
+        x.fillStyle = '#2A2F45'; for (var gx = 0; gx < 30; gx += 4) x.fillRect(cx + gx, 128, 2, 22); x.fillRect(cx, 128, 30, 2);
+      }
+    });
+    cidade.chao = novaCamada(256, H - 130, function (x, w, h) {
+      x.fillStyle = '#5A5F72'; x.fillRect(0, 0, w, 14);                 // calçada
+      for (var i = 0; i < w; i += 16) { x.fillStyle = '#4A4E5E'; x.fillRect(i, 0, 1, 14); }
+      x.fillStyle = '#8A8F9E'; x.fillRect(0, 13, w, 2);                // meio-fio
+      x.fillStyle = '#2E3140'; x.fillRect(0, 15, w, h - 15);            // asfalto
+      for (var j = 0; j < 220; j++) { x.fillStyle = hash(j + 1300) > .5 ? '#272A38' : '#363A4C'; x.fillRect(Math.round(hash(j + 1400) * w), 15 + Math.round(hash(j + 1500) * (h - 16)), 2, 1); }
+      x.fillStyle = '#FFD23F'; for (var f = 0; f < w; f += 32) x.fillRect(f + 4, 52, 18, 3);   // faixa
+    });
+  }
+  // ---------- FASE 3: fábrica da gangue ----------
+  function preparaFabrica() {
+    fabrica.longe = novaCamada(512, 120, function (x) {
+      for (var i = 0; i < 5; i++) {                       // chaminés
+        var cx = 30 + i * 104, ch = 60 + hash(i + 900) * 30;
+        x.fillStyle = '#4A2A3A'; x.fillRect(cx, 110 - ch, 12, ch);
+        x.fillStyle = '#FF4D6D'; x.fillRect(cx, 110 - ch + 6, 12, 2); x.fillRect(cx, 110 - ch + 14, 12, 2);
+      }
+      for (var b = 0; b < 10; b++) { var bw = 50 + hash(b + 950) * 30, bh = 30 + hash(b + 960) * 26; x.fillStyle = '#3A2238'; x.fillRect(b * 52, 110 - bh, bw, bh + 10); }
+      x.fillStyle = '#2E1A2E'; x.fillRect(0, 104, 512, 16);
+    });
+    fabrica.meio = novaCamada(512, 120, function (x) {
+      for (var i = 0; i < 4; i++) {                        // galpões com telhado serrilhado
+        var gx = i * 128, gy = 50;
+        x.fillStyle = '#5A3A4A'; x.fillRect(gx, gy + 14, 120, 70);
+        for (var t = 0; t < 120; t += 20) { x.fillStyle = '#6E4A5A'; for (var k = 0; k < 14; k++) x.fillRect(gx + t, gy + 14 - k, 20 - Math.round(k * 20 / 14), 1); }
+        x.fillStyle = '#2A1A24'; x.fillRect(gx + 40, gy + 44, 40, 40);                  // portão
+        for (var r = 0; r < 40; r += 4) { x.fillStyle = '#3A2430'; x.fillRect(gx + 40, gy + 44 + r, 40, 1); }
+        x.fillStyle = '#FFD23F'; x.fillRect(gx + 12, gy + 26, 14, 8); x.fillRect(gx + 94, gy + 26, 14, 8);   // janelas acesas
+      }
+      x.fillStyle = '#4A2E3C'; x.fillRect(0, 112, 512, 8);
+    });
+    fabrica.perto = novaCamada(512, 150, function (x) {
+      x.fillStyle = '#6F7EA3'; x.fillRect(0, 30, 512, 6); x.fillStyle = '#8A97B8'; x.fillRect(0, 30, 512, 2);   // cano no alto
+      for (var p = 0; p < 6; p++) { var px = 40 + p * 90; x.fillStyle = '#5A6378'; x.fillRect(px, 36, 5, 114); x.fillStyle = '#8A97B8'; x.fillRect(px, 36, 1, 114); }
+      for (var j = 0; j < 4; j++) {                         // jaulas vazias de dinos
+        var jx = 80 + j * 128;
+        x.fillStyle = '#2A2F45'; x.fillRect(jx, 112, 40, 38);
+        x.fillStyle = '#8A8F9E'; for (var b = 0; b <= 40; b += 6) x.fillRect(jx + b, 112, 2, 38); x.fillRect(jx, 112, 42, 2);
+      }
+    });
+    fabrica.chao = novaCamada(256, H - 130, function (x, w, h) {
+      x.fillStyle = '#6A6E7A'; x.fillRect(0, 0, w, h);
+      for (var i = 0; i < 240; i++) { x.fillStyle = hash(i + 2000) > .5 ? '#5E626E' : '#767A86'; x.fillRect(Math.round(hash(i + 2100) * w), Math.round(hash(i + 2200) * h), 3, 1); }
+      for (var k = 0; k < w; k += 64) { x.fillStyle = '#4E525E'; x.fillRect(k, 0, 1, h); }
+      for (var f = 0; f < w; f += 12) { x.fillStyle = '#FFD23F'; x.fillRect(f, 0, 6, 5); x.fillStyle = '#1A1A1A'; x.fillRect(f + 6, 0, 6, 5); }  // faixa de perigo
+      x.fillStyle = '#3A3E4A'; x.fillRect(0, 5, w, 2);
+    });
+  }
+
   function tile(c, off, y) { var w = c.width, o = -((off % w) + w) % w; for (var x = o; x < W; x += w) g.drawImage(c, Math.round(x), y); }
   function desenhaCenario() {
+    var tema = fase && fase.tema;
+    if (tema === 'cidade') {
+      var gc = g.createLinearGradient(0, HUD, 0, 140); gc.addColorStop(0, '#0B0F2E'); gc.addColorStop(1, '#4A2E6B');
+      g.fillStyle = gc; g.fillRect(0, HUD, W, 140 - HUD);
+      for (var e = 0; e < 30; e++) { if ((hash(e + 7000) * 10 + relogio * 2) % 10 > 1.5) { g.fillStyle = '#E6ECF7'; g.fillRect(Math.round(hash(e + 7100) * W), Math.round(HUD + 2 + hash(e + 7200) * 40), 1, 1); } }
+      g.fillStyle = '#FFF1C8'; bola(g, 210, 52, 9, '#FFF1C8'); bola(g, 206, 49, 8, '#0E1236');
+      tile(cidade.longe, cam * 0.12, 30); tile(cidade.meio, cam * 0.35, 40); tile(cidade.perto, cam * 0.65, 0); tile(cidade.chao, cam, 130);
+      return;
+    }
+    if (tema === 'fabrica') {
+      var gf = g.createLinearGradient(0, HUD, 0, 140); gf.addColorStop(0, '#5A1E3A'); gf.addColorStop(1, '#FF8A4A');
+      g.fillStyle = gf; g.fillRect(0, HUD, W, 140 - HUD);
+      bola(g, 60, 104, 18, '#FFD7A0');
+      for (var n = 0; n < 6; n++) { var sx = ((n * 89 - cam * 0.12) % 512 + 512) % 512, sy = 40 - ((relogio * 8 + n * 13) % 30); g.fillStyle = 'rgba(70,50,70,.55)'; g.fillRect(Math.round(sx % W), Math.round(sy), 10, 5); }
+      tile(fabrica.longe, cam * 0.12, 30); tile(fabrica.meio, cam * 0.35, 40); tile(fabrica.perto, cam * 0.65, 0); tile(fabrica.chao, cam, 130);
+      return;
+    }
     var grd = g.createLinearGradient(0, HUD, 0, 140);
     grd.addColorStop(0, '#3E7FD9'); grd.addColorStop(1, '#BDE3FF');
     g.fillStyle = grd; g.fillRect(0, HUD, W, 140 - HUD);
@@ -550,15 +692,15 @@
     if (alinhado && e.cool <= 0 && atacantes < 2 && ['caido', 'cai', 'levanta'].indexOf(p.st) < 0) {
       e.st = 'prepara';
       if (T.dino) { e.ataque = 'bote'; e.t = 0.5; SOM.beep(200, 0.15, 'sawtooth', 0.15, 80); }
-      else if (e.tipo === 'bronco') { e.ataque = Math.random() < .55 ? 'chicote' : 'carga'; e.t = e.ataque === 'carga' ? 0.7 : 0.45; }
+      else if (T.chicote) { e.ataque = Math.random() < .55 ? 'chicote' : 'carga'; e.t = e.ataque === 'carga' ? 0.7 : 0.45; }
       else if (e.tipo === 'punk' && Math.random() < .3) { e.ataque = 'voadora'; e.t = 0.35; }
-      else { e.ataque = 'soco'; e.t = e.tipo === 'brutao' ? 0.55 : 0.38; }
+      else { e.ataque = 'soco'; e.t = e.tipo === 'brutao' ? 0.55 : e.tipo === 'motoqueiro' ? 0.45 : 0.38; }
     }
     // chefe chega perto: soco
     if (T.chefe && e.st === 'anda' && e.cool <= 0 && Math.abs(dx) < 26 && Math.abs(dy) < 8) { e.st = 'prepara'; e.ataque = 'soco'; e.t = 0.35; }
     if (T.chefe && e.hp < e.max * 0.5) {
       reforcoT -= dt;
-      if (reforcoT <= 0 && vivos().length < 3) { reforcoT = 8; ents.push(novoInimigo(Math.random() < .5 ? 'capanga' : 'punk', Math.random() < .5 ? -1 : 1)); }
+      if (reforcoT <= 0 && vivos().length < 3) { reforcoT = 8; var rf = fase.reforco || ['capanga', 'punk']; ents.push(novoInimigo(rf[Math.floor(Math.random() * rf.length)], Math.random() < .5 ? -1 : 1)); }
     }
   }
 
@@ -626,7 +768,7 @@
       return;
     }
     if (estado === 'cartaz') { if ((b === 'a' || b === 'start') && tEstado > 0.6) estado = 'jogo'; return; }
-    if (estado === 'vitoria') { if ((b === 'a' || b === 'start') && tEstado > 2) { estado = 'continua'; tEstado = 0; salvaRecorde(); } return; }
+    if (estado === 'vitoria') { if ((b === 'a' || b === 'start') && tEstado > 2) { if (faseN + 1 < FASES.length) comecaFase(faseN + 1); else { estado = 'continua'; tEstado = 0; salvaRecorde(); SOM.melodia([523, 659, 784, 1046, 784, 1046], 140); } } return; }
     if (estado === 'continua' || estado === 'fim') { if ((b === 'a' || b === 'start') && tEstado > 1.2) { estado = 'titulo'; tEstado = 0; } return; }
     if (b === 'start') { if (estado === 'jogo') estado = 'pausa'; else if (estado === 'pausa') estado = 'jogo'; return; }
     if (estado !== 'jogo') return;
@@ -667,8 +809,8 @@
   function poseInimigo(e) {
     var dino = e.T.dino, f4 = Math.floor(e.passo) % 4;
     switch (e.st) {
-      case 'prepara': return dino ? 'prepara' : (e.tipo === 'brutao' || e.ataque === 'chicote' ? 'golpe' : 'prepara');
-      case 'ataca': return dino ? 'ataca' : (e.ataque === 'chicote' ? 'soco' : (e.tipo === 'brutao' ? 'golpe' : 'soco'));
+      case 'prepara': return dino ? 'prepara' : (e.tipo === 'brutao' || e.tipo === 'motoqueiro' || e.ataque === 'chicote' ? 'golpe' : 'prepara');
+      case 'ataca': return dino ? 'ataca' : (e.ataque === 'chicote' ? 'soco' : (e.tipo === 'brutao' || e.tipo === 'motoqueiro' ? 'golpe' : 'soco'));
       case 'investida': return dino ? 'ataca' : (e.ataque === 'voadora' ? 'voadora' : 'agarra');
       case 'dor': case 'agarrado': case 'voando': case 'esquiva': return dino ? 'ruge' : 'dor';
       case 'apresenta': return dino ? 'ruge' : 'vitoria';
@@ -918,17 +1060,18 @@
       if (tEstado < 1.5) ents.forEach(function (e) { atualizaInimigo(e, dt); });
       desenhaJogo(dt); painel(70, 74);
       F.draw(g, 'FASE CONCLUIDA!', W / 2, 80, { escala: 2, cor: COR.verde, align: 'center' });
-      F.draw(g, 'OS DINOS FORAM SALVOS', W / 2, 100, { cor: COR.texto, align: 'center' });
+      F.draw(g, faseN + 1 < FASES.length ? 'OS DINOS FORAM SALVOS' : 'O BARAO FOI DERROTADO!', W / 2, 100, { cor: COR.texto, align: 'center' });
       F.draw(g, 'PONTOS ' + pontos, W / 2, 114, { cor: COR.amarelo, align: 'center' });
       if (tEstado > 2 && Math.floor(relogio * 2) % 2) F.draw(g, 'APERTE A', W / 2, 128, { cor: COR.branco, align: 'center' });
     } else if (estado === 'continua') {
       g.fillStyle = '#120C24'; g.fillRect(0, 0, W, H);
-      desenhaFrame('raptor', 'ruge', 70, 176, 1, 1.3);
-      desenhaFrame(HEROIS[escolha].id, 'vitoria', 180, 186, -1, 1.4);
+      desenhaFrame('alfa', 'ruge', 52, 178, 1, 1.2);
+      desenhaFrame('raptor', 'ruge', 96, 182, 1, 1.1);
+      desenhaFrame(HEROIS[escolha].id, 'vitoria', 186, 186, -1, 1.4);
       F.draw(g, 'PARABENS!', W / 2, 14, { escala: 3, cor: COR.amarelo, align: 'center', sombra: '#5A1E00' });
-      F.draw(g, 'VOCE VENCEU O CACADOR BRONCO', W / 2, 40, { cor: COR.texto, align: 'center' });
-      F.draw(g, 'MAS A GANGUE FUGIU PARA A CIDADE...', W / 2, 50, { cor: COR.texto, align: 'center' });
-      F.draw(g, 'CONTINUA EM BREVE!', W / 2, 64, { cor: COR.laranja, align: 'center', escala: 2 });
+      F.draw(g, 'A GANGUE DOS CACADORES ACABOU', W / 2, 40, { cor: COR.texto, align: 'center' });
+      F.draw(g, 'E TODOS OS DINOS ESTAO LIVRES!', W / 2, 50, { cor: COR.texto, align: 'center' });
+      F.draw(g, 'FIM', W / 2, 64, { cor: COR.laranja, align: 'center', escala: 3 });
       F.draw(g, 'PONTOS ' + pontos, W / 2, 194, { cor: COR.amarelo, align: 'center' });
       if (novoRecorde) F.draw(g, 'NOVO RECORDE!', W / 2, 204, { cor: COR.verde, align: 'center' });
       if (tEstado > 1.2 && Math.floor(relogio * 2) % 2) F.draw(g, 'APERTE START', W / 2, 214, { cor: COR.branco, align: 'center' });
@@ -942,8 +1085,15 @@
     requestAnimationFrame(quadro);
   }
 
+  // ganchos de teste (não aparecem no jogo)
+  window.__md = {
+    fase: function (n) { vidas = 3; pontos = 0; comecaFase(n); estado = 'jogo'; },
+    info: function () { return { estado: estado, fase: faseN, onda: ondaN, cam: Math.round(cam), x: heroi ? Math.round(heroi.x) : 0, vivos: vivos().length, chefe: alvoHud && alvoHud.T.chefe ? alvoHud.T.nome : '' }; },
+    limpa: function () { vivos().forEach(function (e) { if (e.st !== 'apresenta') { e.hp = 0; morre(e); } }); },
+    anda: function (x) { if (heroi) heroi.x = x; }
+  };
   preparaCenario();
-  SP.preparar(['rex', 'lia', 'teo', 'capanga', 'punk', 'brutao', 'bronco', 'raptor', 'alfa'],
+  SP.preparar(['rex', 'lia', 'teo', 'capanga', 'punk', 'brutao', 'bronco', 'motoqueiro', 'furia', 'barao', 'raptor', 'alfa'],
     function (p) { carga = p; }, function () { estado = 'titulo'; tEstado = 0; });
   requestAnimationFrame(quadro);
 
